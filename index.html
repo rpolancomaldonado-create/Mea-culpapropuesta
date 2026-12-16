@@ -168,6 +168,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .pb h3{font-size:25px;font-weight:600}
 .pb p{margin:0;color:var(--soft);font-size:16px;flex:1}
 .pr{font:600 20px Fraunces,serif;margin:8px 0 12px}
+.pr small{font:500 14px "DM Sans",sans-serif;color:var(--soft)}
 .pr.ask{font:500 15px "DM Sans",sans-serif;color:#b5677a}
 .pb .btn{width:100%;font-size:16px;min-height:48px}
 .grid.swap .p{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
@@ -239,7 +240,7 @@ const WA = '525512249152';
 const SHEET_CSV = '';
 
 let items = [
- {nombre:'Cupcakes personalizados',categoria:'Cupcakes',descripcion:'Con el tema, colores o logo de tu empresa. Ideales para eventos corporativos.',foto:'fotos/cupcakes-personalizados.jpg'},
+ {nombre:'Cupcakes personalizados',categoria:'Cupcakes',descripcion:'Con el tema, colores o logo de tu empresa. Ideales para eventos corporativos.',precio:'200 c/u',foto:'fotos/cupcakes-personalizados.jpg'},
  {nombre:'Cupcakes de fruta',categoria:'Cupcakes',descripcion:'Betún de vainilla con fresa, kiwi y plátano.',foto:'fotos/cupcakes-fruta.jpg'},
  {nombre:'Galletas decoradas',categoria:'Galletas',descripcion:'Decoradas a mano con glaseado: figuras, personajes y temporada.',foto:'fotos/galletas.jpg'},
  {nombre:'Galletas de temporada',categoria:'Galletas',descripcion:'San Valentín, Día de Muertos, Navidad y otras fechas especiales.'},
@@ -255,7 +256,7 @@ let items = [
 const tones=['#C3B4D6','#E5A6AB','#F3CE79'];
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const waLink = msg => 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-const price = n => {const v=Number(String(n||'').replace(/[^\d.]/g,''));return v?`<div class="pr">$${v.toLocaleString('es-MX')} MXN</div>`:'<div class="pr ask">Pregunta el precio</div>'};
+const price = n => {const t=String(n||'').trim(),m=t.match(/[\d.,]+/),v=m?Number(m[0].replace(/,/g,'')):0,u=m?t.slice(t.indexOf(m[0])+m[0].length).trim():'';return v?`<div class="pr">$${v.toLocaleString('es-MX')} MXN${u?' <small>'+esc(u)+'</small>':''}</div>`:'<div class="pr ask">Pregunta el precio</div>'};
 const img = u => {const m=String(u||'').match(/(?:\/d\/|id=)([\w-]{20,})/);return m&&/drive\.google/.test(u)?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800':u};
 const icon = document.querySelector('nav .wa svg').outerHTML;
 // Mensaje de WhatsApp según el producto y su categoría
