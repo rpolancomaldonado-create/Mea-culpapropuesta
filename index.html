@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mea Culpa Repostería · Propuesta de rebranding</title>
+<meta name="claude:search" content="Propuesta de página web con nueva identidad para una repostería gourmet. Catálogo con fotos, filtros por categoría y pedidos por WhatsApp con mensaje ya escrito. Estilo elegante en vainilla, ciruela, lavanda y rosa, con títulos en serif y una rebanada de pastel como símbolo. Parecido a la página de una pastelería fina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta del rebranding: Lavanda suave, Rosa guayaba, Mantequilla, Vainilla, Ciruela */
+:root{color-scheme:light dark;
+--lav:#C3B4D6;--rosa:#E5A6AB;--mant:#F3CE79;--vain:#FFF8ED;--cir:#46283F;
+--bg:light-dark(#FFF8ED,#2a1826);--ink:light-dark(#46283F,#FFF8ED);--soft:light-dark(#7a5f73,#d9c8d6);
+--card:light-dark(#ffffff,#36202f);--line:light-dark(#ecdfd0,#4d3346)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--cir);color:#FFF8ED;font-weight:700;font-size:17px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(70,40,63,.6)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn svg{width:22px;height:22px;flex:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rosa);outline-offset:3px}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes drip{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.35)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+nav.sh{box-shadow:0 8px 24px -18px rgba(70,40,63,.5)}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:72px}
+nav .mk{width:42px;height:auto}
+nav b{font:700 24px Fraunces,serif;margin-right:auto;display:flex;flex-direction:column;line-height:1}
+nav b small{font:500 11px "DM Sans",sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:5px;color:var(--soft)}
+nav .lk{display:flex;gap:26px;font-weight:500}nav .lk a{text-decoration:none}nav .lk a:hover{color:#b5677a}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:780px){nav .lk{display:none}nav .btn span{display:none}nav .btn{padding:0 12px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav .mk{content:url(slice-light.png)}}
+:root[data-theme=dark] nav .mk{content:url(slice-light.png)}
+</style>
+<nav><div class="wrap">
+  <img class="mk" src="slice.png" alt="Símbolo de Mea Culpa: una rebanada de pastel con un corazón">
+  <b>Mea Culpa<small>Repostería</small></b>
+  <div class="lk"><a href="#catalogo">Catálogo</a><a href="#personalizados">Personalizados</a><a href="#talleres">Talleres</a></div>
+  <a class="btn wa" href="#" data-msg="Hola, quiero hacer un pedido."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg><span>Pedir por WhatsApp</span></a>
+</div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:72px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--soft);margin-bottom:22px}
+.eyebrow i{width:28px;height:1.5px;background:var(--rosa)}
+.hero h1{font-size:clamp(40px,5.4vw,68px);font-weight:600}
+.hero h1 em{font-style:italic;font-weight:400}
+.hero p{font-size:19px;max-width:34ch;color:var(--soft);margin:22px 0 32px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero>*{animation:none}.hero .wrap>div>*{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .wrap>div>*:nth-child(2){animation-delay:.1s}.hero .wrap>div>*:nth-child(3){animation-delay:.2s}.hero .wrap>div>*:nth-child(4){animation-delay:.3s}
+.art{position:relative;justify-self:center;width:min(100%,480px);aspect-ratio:4/5;animation:up 1s cubic-bezier(.2,.8,.2,1) .25s both}
+.art .bg{position:absolute;inset:8% 0 0 12%;background:var(--lav);border-radius:240px 240px 28px 28px}
+.art .ph{position:absolute;inset:0 12% 8% 0;border-radius:240px 240px 28px 28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(70,40,63,.55)}
+.art .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.2s ease,transform 6s ease-out}
+.art .ph img.on{opacity:1;transform:scale(1.02)}
+.cap{position:absolute;left:6%;bottom:12%;background:var(--vain);color:var(--cir);font:600 15px Fraunces,serif;padding:8px 16px;border-radius:999px;box-shadow:0 10px 24px -14px rgba(70,40,63,.6);transition:opacity .4s}
+.cap.fade{opacity:0}
+.seal{position:absolute;right:-2%;bottom:14%;width:118px;height:118px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;animation:float 6s ease-in-out infinite;box-shadow:0 14px 30px -16px rgba(70,40,63,.6)}
+.seal img{width:62px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:32px}.art{width:min(86%,380px);order:-1}.seal{width:92px;height:92px}.seal img{width:48px}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><i></i>Tlalpan Centro · CDMX</span>
+    <h1>Por <em>mea culpa</em> cederé ante el antojo</h1>
+    <p>Repostería gourmet hecha con ingredientes de alta calidad.</p>
+    <div class="cta"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn alt wa" href="#" data-msg="Hola, quiero cotizar un pedido personalizado.">Pedido personalizado</a></div>
+  </div>
+  <div class="art">
+    <div class="bg"></div>
+    <div class="ph" id="slides"></div>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="seal"><img src="slice.png" alt=""></div>
+  </div>
+</div></header>
+
+<style>
+.name{background:var(--cir);color:#FFF8ED;padding:64px 0}
+.name .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
+.name .w{font:italic 400 clamp(44px,6vw,80px)/1 Fraunces,serif;color:var(--mant)}
+.name .w small{display:block;font:500 13px "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);margin-top:14px;font-style:normal}
+.name p{margin:0;font-size:19px;max-width:52ch;color:#efe2ea}
+.name p strong{color:#FFF8ED;font-family:Fraunces,serif;font-weight:600}
+.drop{display:inline-block;width:10px;height:16px;background:var(--rosa);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:top;animation:drip 3.2s ease-in-out infinite;margin-left:6px;vertical-align:-2px}
+@media(max-width:780px){.name .wrap{grid-template-columns:1fr;gap:20px}}
+</style>
+<section class="name"><div class="wrap">
+  <div class="w">mea culpa<span class="drop"></span><small>del latín · por mi culpa</small></div>
+  <p>Su nombre viene del latín y su promesa es la de siempre: <strong>Disfruta sin culpa.</strong></p>
+</div></section>
+
+<style>
+.steps{padding:80px 0 40px}
+.steps h2{font-size:clamp(32px,4vw,46px);text-align:center}
+.steps .sub{text-align:center;color:var(--soft);margin:12px auto 40px;max-width:52ch}
+.steps ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps li{padding:28px 24px;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
+.steps li:hover{transform:translateY(-4px);box-shadow:0 20px 40px -28px rgba(70,40,63,.5)}
+.steps i{display:block;font:italic 400 44px/1 Fraunces,serif;color:var(--rosa);margin-bottom:14px}
+.steps li:nth-child(2) i{color:#9d89bd}.steps li:nth-child(3) i{color:#d4a53e}.steps li:nth-child(4) i{color:var(--cir)}
+.steps strong{display:block;font:600 21px/1.2 Fraunces,serif;margin-bottom:6px}
+.steps span{color:var(--soft);font-size:16px}
+@media(max-width:1000px){.steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.steps ol{grid-template-columns:1fr}}
+</style>
+<section class="steps"><div class="wrap">
+  <h2>Pedir es así de fácil</h2>
+  <p class="sub">Hacemos pedidos personalizados para cumpleaños, empresas y cualquier antojo.</p>
+  <ol>
+    <li><i>i.</i><strong>Ves</strong><span>Revisa el catálogo con fotos y precios.</span></li>
+    <li><i>ii.</i><strong>Eliges</strong><span>Toca el producto que se te antoje.</span></li>
+    <li><i>iii.</i><strong>Habla con nuestros reposteros</strong><span>Te atienden por WhatsApp y personalizan tu pedido a tu gusto.</span></li>
+    <li><i>iv.</i><strong>Disfruta sin culpa</strong><span>Hecho a mano y con todo el amor de Mea Culpa. Por mea culpa, cede ante el antojo.</span></li>
+  </ol>
+</div></section>
+
+<style>
+#catalogo{padding:56px 0 88px}
+.ch{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:28px}
+.ch h2{font-size:clamp(38px,5vw,56px)}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.chips button:hover{border-color:var(--cir)}
+.chips button[aria-pressed=true]{background:var(--cir);color:#FFF8ED;border-color:var(--cir)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.p{display:flex;flex-direction:column;background:var(--card);border-radius:26px;overflow:hidden;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.p:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(70,40,63,.55)}
+.ph2{aspect-ratio:1;position:relative;overflow:hidden;display:grid;place-items:center}
+.ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.p:hover .ph2 img{transform:scale(1.07)}
+.ph2 .em{width:84px;opacity:.85}
+.ph2 small{position:absolute;bottom:12px;font-size:13px;color:var(--cir);opacity:.7}
+.pb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pb .cat{font-size:13px;color:var(--soft)}
+.pb h3{font-size:25px;font-weight:600}
+.pb p{margin:0;color:var(--soft);font-size:16px;flex:1}
+.pr{font:600 20px Fraunces,serif;margin:8px 0 12px}
+.pr.ask{font:500 15px "DM Sans",sans-serif;color:#b5677a}
+.pb .btn{width:100%;font-size:16px;min-height:48px}
+.grid.swap .p{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+</style>
+<section id="catalogo"><div class="wrap">
+  <div class="ch">
+    <div><h2>Catálogo</h2><p class="note">Productos y fotos tomados de su página de Facebook. Los precios se agregan en la hoja de Google cuando la empresa los confirme.</p></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.duo{padding:0 0 88px}
+.duo .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.box{border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:14px;color:#46283F;transition:transform .4s}
+.box:hover{transform:translateY(-4px)}
+.box:nth-child(1){background:var(--lav)}.box:nth-child(2){background:var(--rosa)}
+.box h2{font-size:clamp(30px,3.6vw,42px);font-weight:600}
+.box p{margin:0;font-size:18px}
+.box ul{margin:0;padding:0;list-style:none}.box li{padding:8px 0;border-top:1px solid rgba(70,40,63,.18)}
+.box .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:780px){.duo .wrap{grid-template-columns:1fr}.box{padding:30px}}
+</style>
+<section class="duo"><div class="wrap">
+  <div class="box rv" id="personalizados">
+    <h2>Pedidos personalizados</h2>
+    <p>Cupcakes con tu logo, pasteles temáticos, galletas de temporada y mesas de dulces para cumpleaños, empresas y eventos. Platícanos tu idea y te cotizamos.</p>
+    <ul><li>Sabor, tamaño y decoración a tu gusto</li><li>Ingredientes de alta calidad</li><li>Cuéntanos la fecha y número de personas</li></ul>
+    <a class="btn wa" href="#" data-msg="Hola, quiero cotizar un pedido personalizado. Es para el día: ___ y para ___ personas.">Cotizar por WhatsApp</a>
+  </div>
+  <div class="box rv" id="talleres">
+    <h2>Talleres y clases</h2>
+    <p>Aprende con nosotros panadería, galletería y repostería gourmet, en grupo o en privado.</p>
+    <ul><li>Panadería y galletería</li><li>Decoración de galletas y cupcakes</li><li>Ideal para equipos de trabajo</li></ul>
+    <a class="btn wa" href="#" data-msg="Hola, me interesan los talleres de repostería. ¿Qué fechas tienen?">Preguntar por talleres</a>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--cir);color:#FFF8ED;padding:56px 0 40px}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center}
+footer img{width:84px}
+footer h2{font-size:32px;color:#FFF8ED}
+footer h2 em{font-weight:400;color:var(--mant)}
+footer p{margin:6px 0;color:#dccbd7}
+footer .so{display:flex;flex-wrap:wrap;gap:10px}
+footer .so a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid rgba(255,248,237,.5);border-radius:999px;text-decoration:none;font-weight:500;transition:background .25s}
+footer .so a:hover{background:rgba(255,248,237,.12)}
+@media(max-width:780px){footer .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}footer .so{justify-content:center}}
+</style>
+<footer><div class="wrap">
+  <img src="slice-light.png" alt="">
+  <div>
+    <h2>Mea Culpa <em>Repostería</em></h2>
+    <p>Disfruta sin culpa. Tlalpan Centro, CDMX. Pedidos por WhatsApp: <span id="tel"></span></p>
+    <p style="font-size:14px">Propuesta de rebranding · Programa de Asesoramiento Empresarial COPARMEX Tec CCM</p>
+  </div>
+  <div class="so"><a href="https://www.facebook.com/POSTRES.MEA.CULPA/">Facebook</a><a href="https://www.tiktok.com/@meaculpa123">TikTok</a></div>
+</div></footer>
+
+<script>
+{
+// ===== CONFIGURACIÓN =====
+// Número de WhatsApp del negocio (52 + 10 dígitos). Confirmar con Elizabeth cuál recibe pedidos.
+const WA = '525510462407';
+// Enlace CSV de la pestaña Catálogo publicada (Archivo > Compartir > Publicar en la web > CSV)
+// Hoja: https://docs.google.com/spreadsheets/d/1IuBpiQcNuq-O1aL1xW40YRjfTYprERWMSJKzzEpHuuA
+const SHEET_CSV = '';
+
+let items = [
+ {nombre:'Cupcakes personalizados',categoria:'Cupcakes',descripcion:'Con el tema, colores o logo de tu empresa. Ideales para eventos corporativos.',foto:'fotos/cupcakes-personalizados.jpg'},
+ {nombre:'Cupcakes de fruta',categoria:'Cupcakes',descripcion:'Betún de vainilla con fresa, kiwi y plátano.',foto:'fotos/cupcakes-fruta.jpg'},
+ {nombre:'Galletas decoradas',categoria:'Galletas',descripcion:'Decoradas a mano con glaseado: figuras, personajes y temporada.',foto:'fotos/galletas.jpg'},
+ {nombre:'Galletas de temporada',categoria:'Galletas',descripcion:'San Valentín, Día de Muertos, Navidad y otras fechas especiales.'},
+ {nombre:'Empanadas de hojaldre',categoria:'Pan y empanadas',descripcion:'Horneadas al momento, doradas y rellenas.',foto:'fotos/empanadas.jpg'},
+ {nombre:'Pan de temporada',categoria:'Pan y empanadas',descripcion:'Roscas y pan dulce decorado de Reyes Magos.',foto:'fotos/pan-temporada.jpg'},
+ {nombre:'Pastel de zanahoria',categoria:'Pasteles',descripcion:'Con nuez, betún de queso crema y zanahorias decoradas.',foto:'fotos/pastel-zanahoria.jpg'},
+ {nombre:'Pastel de fiesta',categoria:'Pasteles',descripcion:'Decorado al tema y colores de tu celebración.',foto:'fotos/pastel-fiesta.jpg'},
+ {nombre:'Pastel de durazno',categoria:'Pasteles',descripcion:'Con crema batida y duraznos en almíbar.',foto:'fotos/pastel-durazno.jpg'},
+ {nombre:'Pastel de fresas',categoria:'Pasteles',descripcion:'Cubierto de fresas frescas y crema.',foto:'fotos/tarta-fresa.jpg'},
+ {nombre:'Gelatinas',categoria:'Gelatinas',descripcion:'Uno de nuestros productos más vendidos.'}
+];
+
+const tones=['#C3B4D6','#E5A6AB','#F3CE79'];
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const waLink = msg => 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+const price = n => {const v=Number(String(n||'').replace(/[^\d.]/g,''));return v?`<div class="pr">$${v.toLocaleString('es-MX')} MXN</div>`:'<div class="pr ask">Pregunta el precio</div>'};
+const img = u => {const m=String(u||'').match(/(?:\/d\/|id=)([\w-]{20,})/);return m&&/drive\.google/.test(u)?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800':u};
+const icon = document.querySelector('nav .wa svg').outerHTML;
+let cat='Todo';
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const reveal = () => document.querySelectorAll('.name .wrap>*,.steps h2,.steps .sub,.steps li,.ch,.p,.box,footer .wrap>*').forEach((el,i)=>{if(!el.classList.contains('rv')||!el.dataset.o){el.classList.add('rv');el.dataset.o=1;el.style.transitionDelay=(el.matches('.p,.steps li')?(i%4)*90:0)+'ms';io.observe(el)}});
+
+const draw = () => {
+  const cats=['Todo',...new Set(items.map(i=>i.categoria).filter(Boolean))];
+  document.getElementById('chips').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  document.getElementById('grid').innerHTML=items.filter(i=>cat==='Todo'||i.categoria===cat).map((i,n)=>`
+   <article class="p">
+     <div class="ph2" style="background:${tones[n%3]}">${i.foto?`<img src="${esc(img(i.foto))}" alt="${esc(i.nombre)}" loading="lazy">`:`<img class="em" src="slice.png" alt=""><small>Foto próximamente</small>`}</div>
+     <div class="pb">
+       <span class="cat">${esc(i.categoria)}</span>
+       <h3>${esc(i.nombre)}</h3><p>${esc(i.descripcion)}</p>
+       ${price(i.precio)}
+       <a class="btn" href="${waLink('Hola, me interesa: '+i.nombre+'. ¿Está disponible?')}">${icon}Lo quiero</a>
+     </div>
+   </article>`).join('');
+};
+
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw();const g=document.getElementById('grid');g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap')}});
+document.querySelectorAll('a.wa').forEach(a=>a.href=waLink(a.dataset.msg));
+document.getElementById('tel').textContent=WA.slice(2).replace(/(\d{2})(\d{4})(\d{4})/,'$1 $2 $3');
+const nav=document.querySelector('nav');addEventListener('scroll',()=>nav.classList.toggle('sh',scrollY>10),{passive:true});
+
+const parseCSV = t => {const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}const h=r.shift().map(x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase());return r.map(x=>Object.fromEntries(h.map((k,j)=>[k,(x[j]||'').trim()])))};
+
+// Carrusel de fotos en el encabezado
+const S=document.getElementById('slides'),C=document.getElementById('cap');
+const showcase=()=>items.filter(i=>i.foto);
+let si=0,timer;
+const buildSlides=()=>{const l=showcase();S.innerHTML=l.map((i,k)=>`<img src="${esc(img(i.foto))}" alt="${esc(i.nombre)}"${k?' loading="lazy"':''}>`).join('');si=0;show(0)};
+const show=k=>{const im=S.querySelectorAll('img');if(!im.length)return;im.forEach((x,j)=>x.classList.toggle('on',j===k));C.classList.add('fade');setTimeout(()=>{C.textContent=showcase()[k]?.nombre||'';C.classList.remove('fade')},350)};
+const start=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{const n=S.querySelectorAll('img').length;if(n){si=(si+1)%n;show(si)}},3800)};
+document.querySelector('.art').addEventListener('mouseenter',()=>clearInterval(timer));
+document.querySelector('.art').addEventListener('mouseleave',start);
+buildSlides();start();
+draw();reveal();
+if (SHEET_CSV) fetch(SHEET_CSV).then(r=>r.text()).then(t=>{items=parseCSV(t).filter(i=>i.nombre&&!/^no/i.test(i.disponible||'si'));buildSlides();start();draw();reveal()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
