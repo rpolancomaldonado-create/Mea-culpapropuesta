@@ -24,5 +24,5 @@ Es un sitio estático: se puede subir tal cual a Netlify o GitHub Pages, sin com
 
 ## Pendiente de confirmar con la empresa
 
-- Número de WhatsApp que recibe pedidos (`const WA` en `index.html`).
+- Número de WhatsApp: 55 1224 9152 (`const WA` en `index.html`).
 - Precios y fotos de galletas de temporada y gelatinas.

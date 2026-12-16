@@ -29,10 +29,26 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}
 @keyframes drip{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.35)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@keyframes ldout{0%,60%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes ldmk{0%{opacity:0;transform:translateY(14px) scale(.9)}40%{opacity:1;transform:none}100%{opacity:1;transform:scale(1.04)}}
+@keyframes word{from{transform:translateY(105%)}to{transform:none}}
+@keyframes letter{from{opacity:0;transform:translateY(.4em) rotate(6deg)}to{opacity:1;transform:none}}
+#ld{position:fixed;inset:0;z-index:50;background:var(--vain);display:grid;place-items:center;animation:ldout 1.5s ease forwards;pointer-events:none}
+#ld img{width:110px;animation:ldmk 1.2s cubic-bezier(.2,.8,.2,1) both}
+#pg{position:fixed;top:0;left:0;right:0;height:3px;background:var(--mant);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,248,237,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
+.btn:hover::after{transform:translateX(120%)}
+.w1{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.w1>span{display:inline-block;animation:word 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(1.1s + var(--i)*90ms)}
+.lt{display:inline-block;opacity:0}
+.in .lt{animation:letter .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}#ld{display:none}.lt{opacity:1}}
 </style>
 </head>
 <body>
+<div id="ld" aria-hidden="true"><img src="slice.png" alt=""></div>
+<div id="pg" aria-hidden="true"></div>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
@@ -51,7 +67,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   <img class="mk" src="slice.png" alt="Símbolo de Mea Culpa: una rebanada de pastel con un corazón">
   <b>Mea Culpa<small>Repostería</small></b>
   <div class="lk"><a href="#catalogo">Catálogo</a><a href="#personalizados">Personalizados</a><a href="#talleres">Talleres</a></div>
-  <a class="btn wa" href="#" data-msg="Hola, quiero hacer un pedido."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg><span>Pedir por WhatsApp</span></a>
+  <a class="btn wa" href="#" data-msg="Hola, vi su página y quiero hacer un pedido. ¿Qué tienen disponible esta semana?"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg><span>Pedir por WhatsApp</span></a>
 </div></nav>
 
 <style>
@@ -62,9 +78,9 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .hero h1 em{font-style:italic;font-weight:400}
 .hero p{font-size:19px;max-width:34ch;color:var(--soft);margin:22px 0 32px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero>*{animation:none}.hero .wrap>div>*{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
-.hero .wrap>div>*:nth-child(2){animation-delay:.1s}.hero .wrap>div>*:nth-child(3){animation-delay:.2s}.hero .wrap>div>*:nth-child(4){animation-delay:.3s}
-.art{position:relative;justify-self:center;width:min(100%,480px);aspect-ratio:4/5;animation:up 1s cubic-bezier(.2,.8,.2,1) .25s both}
+.hero>*{animation:none}.hero .wrap>div>*{animation:up .9s cubic-bezier(.2,.8,.2,1) 1s both}
+.hero .wrap>div>*:nth-child(3){animation-delay:1.55s}.hero .wrap>div>*:nth-child(4){animation-delay:1.7s}.hero h1{animation:none!important}
+.art{position:relative;justify-self:center;width:min(100%,480px);aspect-ratio:4/5;animation:up 1.1s cubic-bezier(.2,.8,.2,1) 1.2s both}
 .art .bg{position:absolute;inset:8% 0 0 12%;background:var(--lav);border-radius:240px 240px 28px 28px}
 .art .ph{position:absolute;inset:0 12% 8% 0;border-radius:240px 240px 28px 28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(70,40,63,.55)}
 .art .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.2s ease,transform 6s ease-out}
@@ -78,9 +94,9 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 <header class="hero"><div class="wrap">
   <div>
     <span class="eyebrow"><i></i>Tlalpan Centro · CDMX</span>
-    <h1>Por <em>mea culpa</em> cederé ante el antojo</h1>
+    <h1 aria-label="Por mea culpa cederé ante el antojo"><span class="w1"><span style="--i:0">Por</span></span> <span class="w1"><span style="--i:1"><em>mea</em></span></span> <span class="w1"><span style="--i:2"><em>culpa</em></span></span> <span class="w1"><span style="--i:3">cederé</span></span> <span class="w1"><span style="--i:4">ante</span></span> <span class="w1"><span style="--i:5">el</span></span> <span class="w1"><span style="--i:6">antojo</span></span></h1>
     <p>Repostería gourmet hecha con ingredientes de alta calidad.</p>
-    <div class="cta"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn alt wa" href="#" data-msg="Hola, quiero cotizar un pedido personalizado.">Pedido personalizado</a></div>
+    <div class="cta"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn alt wa" href="#" data-msg="Hola, quiero cotizar un pedido personalizado. Es para (cumpleaños / empresa / evento), el día ___ y para ___ personas.">Pedido personalizado</a></div>
   </div>
   <div class="art">
     <div class="bg"></div>
@@ -101,7 +117,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media(max-width:780px){.name .wrap{grid-template-columns:1fr;gap:20px}}
 </style>
 <section class="name"><div class="wrap">
-  <div class="w">mea culpa<span class="drop"></span><small>del latín · por mi culpa</small></div>
+  <div class="w" aria-label="mea culpa"><span class="lt" style="--i:0">m</span><span class="lt" style="--i:1">e</span><span class="lt" style="--i:2">a</span><span class="lt" style="--i:3">&nbsp;</span><span class="lt" style="--i:4">c</span><span class="lt" style="--i:5">u</span><span class="lt" style="--i:6">l</span><span class="lt" style="--i:7">p</span><span class="lt" style="--i:8">a</span><span class="drop"></span><small>del latín · por mi culpa</small></div>
   <p>Su nombre viene del latín y su promesa es la de siempre: <strong>Disfruta sin culpa.</strong></p>
 </div></section>
 
@@ -141,6 +157,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
 .p{display:flex;flex-direction:column;background:var(--card);border-radius:26px;overflow:hidden;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .p:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(70,40,63,.55)}
+.p.tl{transition:transform .15s ease-out,box-shadow .4s}
 .ph2{aspect-ratio:1;position:relative;overflow:hidden;display:grid;place-items:center}
 .ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .p:hover .ph2 img{transform:scale(1.07)}
@@ -216,7 +233,7 @@ footer .so a:hover{background:rgba(255,248,237,.12)}
 {
 // ===== CONFIGURACIÓN =====
 // Número de WhatsApp del negocio (52 + 10 dígitos). Confirmar con Elizabeth cuál recibe pedidos.
-const WA = '525510462407';
+const WA = '525512249152';
 // Enlace CSV de la pestaña Catálogo publicada (Archivo > Compartir > Publicar en la web > CSV)
 // Hoja: https://docs.google.com/spreadsheets/d/1IuBpiQcNuq-O1aL1xW40YRjfTYprERWMSJKzzEpHuuA
 const SHEET_CSV = '';
@@ -241,10 +258,13 @@ const waLink = msg => 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 const price = n => {const v=Number(String(n||'').replace(/[^\d.]/g,''));return v?`<div class="pr">$${v.toLocaleString('es-MX')} MXN</div>`:'<div class="pr ask">Pregunta el precio</div>'};
 const img = u => {const m=String(u||'').match(/(?:\/d\/|id=)([\w-]{20,})/);return m&&/drive\.google/.test(u)?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800':u};
 const icon = document.querySelector('nav .wa svg').outerHTML;
+// Mensaje de WhatsApp según el producto y su categoría
+const M={'cupcakes':'¿Cuántas piezas mínimo y qué temas o logos pueden poner?','galletas':'¿Qué diseños tienen y con cuánto tiempo debo pedirlas?','pan y empanadas':'¿Qué sabores tienen hoy?','pasteles':'¿Para cuántas personas es y con cuánta anticipación lo pido?','gelatinas':'¿Qué sabores y tamaños manejan?'};
+const msg=i=>`Hola, me interesa: ${i.nombre}. ${M[String(i.categoria||'').toLowerCase()]||'¿Está disponible?'}`;
 let cat='Todo';
 
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-const reveal = () => document.querySelectorAll('.name .wrap>*,.steps h2,.steps .sub,.steps li,.ch,.p,.box,footer .wrap>*').forEach((el,i)=>{if(!el.classList.contains('rv')||!el.dataset.o){el.classList.add('rv');el.dataset.o=1;el.style.transitionDelay=(el.matches('.p,.steps li')?(i%4)*90:0)+'ms';io.observe(el)}});
+const reveal = () => document.querySelectorAll('.name .w,.name p,.steps h2,.steps .sub,.steps li,.ch,.p,.box,footer .wrap>*').forEach((el,i)=>{if(!el.classList.contains('rv')||!el.dataset.o){el.classList.add('rv');el.dataset.o=1;el.style.transitionDelay=(el.matches('.p,.steps li')?(i%4)*90:0)+'ms';io.observe(el)}});
 
 const draw = () => {
   const cats=['Todo',...new Set(items.map(i=>i.categoria).filter(Boolean))];
@@ -256,7 +276,7 @@ const draw = () => {
        <span class="cat">${esc(i.categoria)}</span>
        <h3>${esc(i.nombre)}</h3><p>${esc(i.descripcion)}</p>
        ${price(i.precio)}
-       <a class="btn" href="${waLink('Hola, me interesa: '+i.nombre+'. ¿Está disponible?')}">${icon}Lo quiero</a>
+       <a class="btn" href="${waLink(msg(i))}">${icon}Lo quiero</a>
      </div>
    </article>`).join('');
 };
@@ -268,6 +288,15 @@ const nav=document.querySelector('nav');addEventListener('scroll',()=>nav.classL
 
 const parseCSV = t => {const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}const h=r.shift().map(x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase());return r.map(x=>Object.fromEntries(h.map((k,j)=>[k,(x[j]||'').trim()])))};
 
+// Barra de progreso y parallax suave
+const pg=document.getElementById('pg'),abg=document.querySelector('.art .bg'),seal=document.querySelector('.seal');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?y/h:0})`;if(!still&&y<900){abg.style.transform=`translateY(${y*.12}px)`;seal.style.translate=`0 ${-y*.08}px`}tick=false})},{passive:true});
+// Inclinación 3D de tarjetas con el cursor
+if(!still&&matchMedia('(pointer:fine)').matches){const G=document.getElementById('grid');
+G.addEventListener('pointermove',e=>{const c=e.target.closest('.p');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tl');c.style.transform=`perspective(900px) rotateX(${-y*6}deg) rotateY(${x*8}deg) translateY(-6px)`});
+G.addEventListener('pointerout',e=>{const c=e.target.closest('.p');if(c&&!c.contains(e.relatedTarget)){c.style.transform='';c.classList.remove('tl')}})}
 // Carrusel de fotos en el encabezado
 const S=document.getElementById('slides'),C=document.getElementById('cap');
 const showcase=()=>items.filter(i=>i.foto);
