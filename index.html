@@ -233,7 +233,20 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .send .btn{background:var(--mant);color:#46283F}
 .send .btn.alt{background:transparent;color:#FFF8ED;box-shadow:inset 0 0 0 1.5px rgba(255,248,237,.6)}
 .send small{color:#dccbd7}
-@media(max-width:900px){.studio{grid-template-columns:1fr}.stage{position:relative;top:0}}
+@media(max-width:900px){.studio{grid-template-columns:1fr}}
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--soft)}
+.prog b{margin-left:auto;font:600 15px Fraunces,serif;color:var(--ink)}
+.prog .bar{flex-basis:100%;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rosa),var(--mant));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.q{transition:border-color .4s,box-shadow .4s,opacity .4s}
+.q.next{border-color:#b5677a;box-shadow:0 0 0 4px color-mix(in srgb,var(--rosa) 30%,transparent)}
+.q.next h3 i{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:none}50%{transform:scale(1.18)}}
+.q h3 i{display:inline-block;transition:color .3s}
+.q.done h3 i{color:#7ab8a5}
+.q.done h3 i::after{content:" ✓";font-style:normal;font-size:16px}
+@media(max-width:900px){.stage{position:sticky;top:72px;z-index:3;padding:12px 12px 10px;border-radius:24px;box-shadow:0 14px 30px -20px rgba(70,40,63,.6)}.stage svg{max-height:32vh;margin:0 auto;width:auto}.tag{display:none}}
+
 </style>
 <section id="disena"><div class="wrap">
   <div class="head">
@@ -247,25 +260,26 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
       <div class="tag" id="ctag"></div>
     </div>
     <form class="panel" id="cform" novalidate>
-      <div class="q"><h3><i>i.</i>Sabor</h3><div class="opts" id="o-sabor"></div></div>
-      <div class="q"><h3><i>ii.</i>Personas <small id="pis-hint"></small></h3>
-        <div class="range"><input type="range" id="personas" min="8" max="100" step="2" value="20" aria-label="Número de personas"><output id="pout">20</output></div>
+      <div class="prog"><span>Tu pastel se arma mientras eliges</span><b id="cstep"></b><div class="bar"><i id="cprog"></i></div></div>
+      <div class="q" id="q-sabor"><h3><i>i.</i>Sabor</h3><div class="opts" id="o-sabor"></div></div>
+      <div class="q" id="q-personas"><h3><i>ii.</i>Personas</h3>
+        <div class="range"><input type="range" id="personas" min="8" max="100" step="2" value="20" aria-label="Número de personas"><output id="pout">—</output></div>
       </div>
-      <div class="q"><h3><i>iii.</i>Pisos</h3><div class="opts" id="o-pisos"></div><p class="hint" id="rec"></p></div>
-      <div class="q"><h3><i>iv.</i>Cobertura</h3><div class="opts" id="o-color"></div></div>
-      <div class="q"><h3><i>v.</i>Decoración <small>elige las que quieras</small></h3><div class="opts" id="o-deco"></div></div>
-      <div class="q"><h3><i>vi.</i>Tu imagen</h3>
+      <div class="q" id="q-pisos"><h3><i>iii.</i>Pisos</h3><div class="opts" id="o-pisos"></div><p class="hint" id="rec"></p></div>
+      <div class="q" id="q-color"><h3><i>iv.</i>Cobertura</h3><div class="opts" id="o-color"></div></div>
+      <div class="q" id="q-deco"><h3><i>v.</i>Decoración <small>elige las que quieras</small></h3><div class="opts" id="o-deco"></div><p class="hint"><button type="button" id="nodeco">Sin decoración</button></p></div>
+      <div class="q" id="q-img"><h3><i>vi.</i>Tu imagen <small>opcional</small></h3>
         <div class="up"><label class="btn alt" for="img">Subir imagen PNG o JPG</label><input type="file" id="img" accept="image/png,image/jpeg"><img id="thumb" alt="Tu imagen"><button type="button" class="x" id="noimg">Quitar</button></div>
         <p class="hint">Va impresa en el piso de arriba. Por WhatsApp nos la mandas en el mismo chat.</p>
       </div>
-      <div class="q"><h3><i>vii.</i>Detalles</h3>
+      <div class="q" id="q-det"><h3><i>vii.</i>Detalles <small>opcional</small></h3>
         <div class="two"><label class="field">Mensaje en el pastel<input id="msg" maxlength="28" placeholder="Feliz cumpleaños, Ana"></label><label class="field">Fecha del evento<input id="fecha" type="date"></label></div>
       </div>
       <div class="send">
         <h3>Tu pastel</h3>
         <ul id="sum"></ul>
         <div class="row"><a class="btn" id="cwa" href="#">Enviar por WhatsApp</a><button type="button" class="btn alt" id="creset">Empezar de nuevo</button></div>
-        <small>El precio depende del tamaño y la decoración: te lo confirmamos por WhatsApp.</small>
+        <small id="cnote"></small>
       </div>
     </form>
   </div>
@@ -388,31 +402,42 @@ const CFG={
  color:[['Vainilla','#FFF4E2'],['Lavanda','#C3B4D6'],['Rosa guayaba','#E5A6AB'],['Mantequilla','#F3CE79'],['Chocolate','#6E3F2C'],['Ciruela','#46283F']],
  deco:['Fresas','Perlas','Flores','Chispas','Goteo de chocolate','Velas']
 };
-const st={sabor:0,pisos:1,color:0,deco:new Set(['Perlas']),personas:20,img:null,msg:'',fecha:''};
+const fresh=()=>({sabor:null,pisos:null,color:null,deco:new Set(),personas:null,img:null,msg:'',fecha:'',decoDone:false});
+const st=fresh();
 const $=id=>document.getElementById(id);
-const chip=(name,val,label,checked,type='radio',sw='')=>`<label><input type="${type}" name="${name}" value="${esc(val)}"${checked?' checked':''}><span>${sw?`<i class="sw" style="background:${sw}"></i>`:''}${esc(label)}</span></label>`;
-$('o-sabor').innerHTML=CFG.sabor.map(([n,c],i)=>chip('sabor',i,n,i===st.sabor,'radio',c)).join('');
-$('o-pisos').innerHTML=CFG.pisos.map((n,i)=>chip('pisos',i,n+(n>1?' pisos':' piso'),i===st.pisos)).join('');
-$('o-color').innerHTML=CFG.color.map(([n,c],i)=>chip('color',i,n,i===st.color,'radio',c)).join('');
-$('o-deco').innerHTML=CFG.deco.map(n=>chip('deco',n,n,st.deco.has(n),'checkbox')).join('');
+const chip=(name,val,label,type='radio',sw='')=>`<label><input type="${type}" name="${name}" value="${esc(val)}"><span>${sw?`<i class="sw" style="background:${sw}"></i>`:''}${esc(label)}</span></label>`;
+$('o-sabor').innerHTML=CFG.sabor.map(([n,c],i)=>chip('sabor',i,n,'radio',c)).join('');
+$('o-pisos').innerHTML=CFG.pisos.map((n,i)=>chip('pisos',i,n+(n>1?' pisos':' piso'))).join('');
+$('o-color').innerHTML=CFG.color.map(([n,c],i)=>chip('color',i,n,'radio',c)).join('');
+$('o-deco').innerHTML=CFG.deco.map(n=>chip('deco',n,n,'checkbox')).join('');
 const recPisos=p=>p<=20?1:p<=50?2:3;
 const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return`rgb(${f(r)},${f(g)},${f(b)})`};
-const dark=hex=>{const n=parseInt(hex.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)<110};
-let prevPisos=0;
+// Pasos en orden: el que falta se resalta
+const STEPS=[['q-sabor',()=>st.sabor!==null],['q-personas',()=>st.personas!==null],['q-pisos',()=>st.pisos!==null],['q-color',()=>st.color!==null],['q-deco',()=>st.decoDone],['q-img',()=>!!st.img],['q-det',()=>!!(st.msg||st.fecha)]];
+let prevPisos=0,prevDone=-1;
 const drawCake=()=>{
-  const n=CFG.pisos[st.pisos],col=CFG.color[st.color][1],sp=CFG.sabor[st.sabor][1],D=st.deco,cx=200,base=372,h=n===1?92:n===2?74:62;
-  const W=[[250],[260,186],[270,206,142]][n-1];
-  let y=base,out=`<defs><linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient><clipPath id="cimg"><circle r="27"/></clipPath></defs>`;
+  const cx=200,base=372;
+  let out=`<defs><linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient><clipPath id="cimg"><circle r="27"/></clipPath></defs>`;
   out+=`<ellipse cx="${cx}" cy="${base+6}" rx="170" ry="26" fill="#FFF8ED"/><ellipse cx="${cx}" cy="${base+2}" rx="170" ry="24" fill="#fff" opacity=".9"/><ellipse cx="${cx}" cy="${base+30}" rx="150" ry="10" fill="#46283F" opacity=".12"/>`;
-  const tops=[];
+  if(st.sabor===null){
+    out+=`<path d="M75,${base} L75,${base-92} A125,27 0 0 1 325,${base-92} L325,${base} A125,27 0 0 1 75,${base}Z" fill="none" stroke="#46283F" stroke-opacity=".35" stroke-width="2" stroke-dasharray="7 7"/><text x="${cx}" y="${base-36}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="17" fill="#46283F" opacity=".7">Empieza eligiendo un sabor</text>`;
+    $('cake').innerHTML=out;$('ctag').innerHTML='';prevPisos=0;return;
+  }
+  const n=st.pisos===null?1:CFG.pisos[st.pisos],sp=CFG.sabor[st.sabor][1],frosted=st.color!==null,col=frosted?CFG.color[st.color][1]:sp,D=st.deco,h=n===1?92:n===2?74:62;
+  const W=[[250],[260,186],[270,206,142]][n-1];
+  let y=base;const tops=[];
   W.forEach((w,i)=>{
     const x=cx-w/2,ty=y-h,ry=w*.11,isNew=i>=prevPisos;
-    let g=`<g class="${isNew?'tier':''}" style="animation-delay:${(i-prevPisos)*.12}s">`;
-    g+=`<path class="fill" style="fill:${col}" d="M${x},${ty} L${x},${y} A${w/2},${ry} 0 0 0 ${x+w},${y} L${x+w},${ty} Z"/>`;
-    g+=`<path d="M${x},${ty} L${x},${y} A${w/2},${ry} 0 0 0 ${x+w},${y} L${x+w},${ty} Z" fill="url(#side)"/>`;
-    g+=`<path d="M${x+6},${y-10} A${w/2-6},${ry*.8} 0 0 0 ${x+w-6},${y-10}" fill="none" stroke="${sp}" stroke-width="5" opacity=".55"/>`;
-    g+=`<ellipse class="fill" style="fill:${shade(col,.18)}" cx="${cx}" cy="${ty}" rx="${w/2}" ry="${ry}"/>`;
-    if(D.has('Perlas')) for(let k=0;k<=12;k++){const a=Math.PI*k/12,px=cx-Math.cos(a)*w/2*.97,py=y+Math.sin(a)*ry*.97-3;g+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(w/60).toFixed(1)}" fill="#fff" stroke="rgba(70,40,63,.15)"/>`}
+    const body=`M${x},${ty} L${x},${y} A${w/2},${ry} 0 0 0 ${x+w},${y} L${x+w},${ty} Z`;
+    let g=`<g class="${isNew?'tier':''}" style="animation-delay:${Math.max(0,i-prevPisos)*.12}s">`;
+    g+=`<path class="fill" style="fill:${col}" d="${body}"/>`;
+    if(!frosted){ // pastel desnudo: se ven las capas de bizcocho y crema
+      [.36,.68].forEach(f=>{const yy=ty+(y-ty)*f;g+=`<path d="M${x},${yy} A${w/2},${ry} 0 0 0 ${x+w},${yy}" fill="none" stroke="#FFF8ED" stroke-width="7"/>`});
+    }
+    g+=`<path d="${body}" fill="url(#side)"/>`;
+    if(frosted) g+=`<path d="M${x+6},${y-10} A${w/2-6},${ry*.8} 0 0 0 ${x+w-6},${y-10}" fill="none" stroke="${sp}" stroke-width="5" opacity=".55"/>`;
+    g+=`<ellipse class="fill" style="fill:${frosted?shade(col,.18):'#FFF8ED'}" cx="${cx}" cy="${ty}" rx="${w/2}" ry="${ry}"/>`;
+    if(D.has('Perlas')) for(let k=0;k<=12;k++){const a=Math.PI*k/12,px=cx-Math.cos(a)*w/2*.97,py=y+Math.sin(a)*ry*.97-3;g+=`<circle class="pop" style="animation-delay:${k*.02}s" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(w/60).toFixed(1)}" fill="#fff" stroke="rgba(70,40,63,.15)"/>`}
     if(D.has('Chispas')) for(let k=0;k<14;k++){const px=x+12+((k*53+i*31)%(w-24)),py=ty+ry+8+((k*29+i*17)%(h-ry-14));const c=['#E5A6AB','#F3CE79','#C3B4D6','#7ab8a5','#fff'][k%5];g+=`<rect x="${px}" y="${py}" width="9" height="3" rx="1.5" fill="${c}" transform="rotate(${(k*47)%180} ${px+4} ${py+1})"/>`}
     g+='</g>';out+=g;tops.push({w,ty,ry});y=ty;
   });
@@ -422,31 +447,38 @@ const drawCake=()=>{
   if(D.has('Flores')) [-.3,0,.3].forEach((o,j)=>{if(st.img&&j===1)return;const fx=cx+o*T.w,fy=T.ty+T.ry+(h-T.ry)/2+4;let f=`<g class="pop" style="animation-delay:${j*.06}s" transform="translate(${fx} ${fy})">`;for(let a=0;a<5;a++)f+=`<ellipse rx="6" ry="10" fill="${j===1?'#E5A6AB':'#fff'}" transform="rotate(${a*72}) translate(0 -8)"/>`;out+=f+`<circle r="5" fill="#F3CE79"/></g>`});
   if(D.has('Fresas')) [-.36,-.12,.12,.36].forEach((o,j)=>{const fx=cx+o*T.w,fy=T.ty-6+((j%2)*4);out+=`<g class="pop" style="animation-delay:${j*.05}s" transform="translate(${fx} ${fy})"><path d="M0,10 C-11,2 -10,-9 0,-8 C10,-9 11,2 0,10Z" fill="#d8323f"/><path d="M-6,-8 L0,-13 L6,-8 L0,-6Z" fill="#3f8a4a"/><circle cx="-3" cy="-1" r=".9" fill="#ffd"/><circle cx="3" cy="2" r=".9" fill="#ffd"/></g>`});
   if(D.has('Velas')) [-.18,0,.18].forEach((o,j)=>{const vx=cx+o*T.w,vy=T.ty-4;out+=`<g class="pop" style="animation-delay:${.1+j*.06}s"><rect x="${vx-3}" y="${vy-34}" width="6" height="34" rx="2" fill="${['#C3B4D6','#F3CE79','#E5A6AB'][j]}"/><path d="M${vx},${vy-48} c5,6 4,11 0,12 c-4,-1 -5,-6 0,-12Z" fill="#F3A93B"><animate attributeName="opacity" values="1;.7;1" dur="${1+j*.2}s" repeatCount="indefinite"/></path></g>`});
-  if(st.msg) out+=`<text x="${cx}" y="${base+48}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="17" fill="#46283F">${esc(st.msg)}</text>`;
+  if(st.msg) out+=`<text class="pop" x="${cx}" y="${base+48}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="17" fill="#46283F">${esc(st.msg)}</text>`;
   $('cake').innerHTML=out;prevPisos=n;
-  $('ctag').innerHTML=[CFG.sabor[st.sabor][0],`${n} ${n>1?'pisos':'piso'}`,`${st.personas} personas`].map(t=>`<span>${esc(t)}</span>`).join('');
+  $('ctag').innerHTML=[CFG.sabor[st.sabor][0],st.pisos!==null?`${n} ${n>1?'pisos':'piso'}`:'',st.personas?`${st.personas} personas`:'',st.color!==null?CFG.color[st.color][0]:''].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
 };
 const fmtFecha=v=>{if(!v)return'';const[a,m,d]=v.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})};
+const ready=()=>st.sabor!==null&&st.pisos!==null&&st.color!==null;
 const summary=()=>{
-  const n=CFG.pisos[st.pisos],deco=[...st.deco].join(', ')||'Sin decoración';
-  const rows=[['Sabor',CFG.sabor[st.sabor][0]],['Tamaño',`${n} ${n>1?'pisos':'piso'} · ${st.personas} personas`],['Cobertura',CFG.color[st.color][0]],['Decoración',deco],['Imagen',st.img?'Sí, la envío por aquí':'No'],['Mensaje',st.msg||'Sin mensaje'],['Fecha',fmtFecha(st.fecha)||'Por definir']];
+  const P='Por elegir',n=st.pisos===null?null:CFG.pisos[st.pisos];
+  const rows=[['Sabor',st.sabor===null?P:CFG.sabor[st.sabor][0]],['Tamaño',(n?`${n} ${n>1?'pisos':'piso'}`:P)+(st.personas?` · ${st.personas} personas`:'')],['Cobertura',st.color===null?P:CFG.color[st.color][0]],['Decoración',[...st.deco].join(', ')||(st.decoDone?'Sin decoración':P)],['Imagen',st.img?'Sí, la envío por aquí':'No'],['Mensaje',st.msg||'Sin mensaje'],['Fecha',fmtFecha(st.fecha)||'Por definir']];
   $('sum').innerHTML=rows.map(([k,v])=>`<b>${k}</b><span>${esc(v)}</span>`).join('');
   const txt='Hola, diseñé mi pastel en su página:\n'+rows.map(([k,v])=>`• ${k}: ${v}`).join('\n')+'\n¿Me pueden cotizar?';
-  $('cwa').href=waLink(txt);
-  const r=recPisos(st.personas);$('rec').innerHTML=r!==n?`Para ${st.personas} personas te recomendamos ${r} ${r>1?'pisos':'piso'}. <button type="button" id="userec">Usar ${r}</button>`:'';
-  $('pis-hint').textContent='';
+  const a=$('cwa');a.href=ready()?waLink(txt):'#';a.setAttribute('aria-disabled',!ready());a.style.opacity=ready()?1:.45;
+  $('cnote').textContent=ready()?'El precio depende del tamaño y la decoración: te lo confirmamos por WhatsApp.':'Elige al menos sabor, pisos y cobertura para enviarlo.';
+  const r=st.personas?recPisos(st.personas):null;$('rec').innerHTML=r&&n&&r!==n?`Para ${st.personas} personas te recomendamos ${r} ${r>1?'pisos':'piso'}. <button type="button" id="userec">Usar ${r}</button>`:'';
+  // progreso y siguiente paso
+  const done=STEPS.filter(([,f])=>f()).length;$('cprog').style.width=(done/STEPS.length*100)+'%';$('cstep').textContent=`${done} de ${STEPS.length}`;
+  const next=STEPS.find(([,f])=>!f());
+  STEPS.forEach(([id,f])=>{const el=$(id);el.classList.toggle('done',f());el.classList.toggle('next',!!next&&next[0]===id)});
 };
 const update=()=>{drawCake();summary()};
+const setPisos=i=>{st.pisos=i;const r=document.querySelector(`input[name=pisos][value="${i}"]`);if(r)r.checked=true};
 $('cform').addEventListener('change',e=>{const t=e.target;
   if(t.name==='sabor')st.sabor=+t.value;else if(t.name==='pisos')st.pisos=+t.value;else if(t.name==='color')st.color=+t.value;
-  else if(t.name==='deco'){t.checked?st.deco.add(t.value):st.deco.delete(t.value)}else if(t.id==='fecha')st.fecha=t.value;else return;update()});
-$('personas').addEventListener('input',e=>{st.personas=+e.target.value;$('pout').textContent=st.personas;$('ctag').firstChild&&drawCake();summary()});
+  else if(t.name==='deco'){st.decoDone=true;t.checked?st.deco.add(t.value):st.deco.delete(t.value)}else if(t.id==='fecha')st.fecha=t.value;else return;update()});
+$('personas').addEventListener('input',e=>{const first=st.personas===null;st.personas=+e.target.value;$('pout').textContent=st.personas;if(st.pisos===null&&st.sabor!==null)setPisos(CFG.pisos.indexOf(recPisos(st.personas)));else if(first)0;update()});
 $('msg').addEventListener('input',e=>{st.msg=e.target.value.trim();update()});
-$('rec').addEventListener('click',e=>{if(e.target.id!=='userec')return;const r=recPisos(st.personas);st.pisos=CFG.pisos.indexOf(r);document.querySelector(`input[name=pisos][value="${st.pisos}"]`).checked=true;update()});
+$('nodeco').addEventListener('click',()=>{st.decoDone=true;st.deco.clear();document.querySelectorAll('#o-deco input').forEach(i=>i.checked=false);update()});
+$('rec').addEventListener('click',e=>{if(e.target.id!=='userec')return;setPisos(CFG.pisos.indexOf(recPisos(st.personas)));update()});
 $('img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{st.img=rd.result;$('thumb').src=st.img;$('thumb').style.display='block';$('noimg').style.display='inline';update()};rd.readAsDataURL(f)});
 $('noimg').addEventListener('click',()=>{st.img=null;$('img').value='';$('thumb').style.display='none';$('noimg').style.display='none';update()});
-$('creset').addEventListener('click',()=>{Object.assign(st,{sabor:0,pisos:1,color:0,deco:new Set(['Perlas']),personas:20,img:null,msg:'',fecha:''});$('cform').reset();$('pout').textContent=20;$('thumb').style.display='none';$('noimg').style.display='none';prevPisos=0;
-  document.querySelectorAll('#o-deco input').forEach(i=>i.checked=st.deco.has(i.value));update()});
+$('cwa').addEventListener('click',e=>{if(!ready()){e.preventDefault();const nx=document.querySelector('.q.next');nx&&nx.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})}});
+$('creset').addEventListener('click',()=>{Object.assign(st,fresh());$('cform').reset();$('pout').textContent='—';$('thumb').style.display='none';$('noimg').style.display='none';prevPisos=0;update()});
 update();
 
 // Barra de progreso y parallax suave
