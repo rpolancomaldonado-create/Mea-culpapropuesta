@@ -27,3 +27,13 @@ Es un sitio estático: se puede subir tal cual a Netlify o GitHub Pages, sin com
 
 - Número de WhatsApp: 55 1224 9152 (`const WA` en `index.html`).
 - Precios y fotos de galletas de temporada y gelatinas.
+
+## Reseñas de Google en tiempo real
+
+La sección de opiniones puede traer la calificación y las reseñas de Google Maps cada vez que alguien abre la página.
+
+1. En la cuenta de Google de Mea Culpa, entra a Google Cloud Console, crea un proyecto y activa **Maps JavaScript API** y **Places API (New)**. Google pide una forma de pago; revisa sus precios vigentes antes de activarlo.
+2. Crea una llave (API key) y restríngela a la dirección de la página publicada (por ejemplo `https://tu-sitio.netlify.app/*`) y a esas dos APIs.
+3. En `index.html`, pega la llave en `const GOOGLE_MAPS_KEY = '';`.
+
+La página guarda la última consulta 30 minutos en el navegador de cada visitante para no hacer una llamada por cada visita. Las opiniones de Facebook se agregan a mano en la lista `OPINIONES` o en la pestaña "Opiniones" de la hoja.

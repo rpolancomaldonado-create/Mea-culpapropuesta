@@ -285,7 +285,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   <div class="revs" id="opiniones">
     <div class="score">
       <h3>Lo que dicen nuestros clientes</h3>
-      <div class="row"><b id="gscore">5.0</b><span><span class="stars">★★★★★</span><br>en <a href="https://www.google.com/maps/place/?q=place_id:ChIJe3E4P9ABzoURngJltL7sX2M">Google Maps</a> (1 reseña)</span></div>
+      <div class="row"><b id="gscore">5.0</b><span><span class="stars">★★★★★</span><br>en <a href="https://www.google.com/maps/place/?q=place_id:ChIJe3E4P9ABzoURngJltL7sX2M">Google Maps</a> <span id="gcount">(1 reseña)</span></span></div>
       <div class="row"><b>1 de 1</b><span>personas que opinaron en <a href="https://www.facebook.com/POSTRES.MEA.CULPA/reviews">Facebook</a> nos recomienda</span></div>
       <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJe3E4P9ABzoURngJltL7sX2M">Déjanos tu opinión en Google</a>
       <a class="btn alt" href="https://www.facebook.com/POSTRES.MEA.CULPA/reviews">Recomiéndanos en Facebook</a>
@@ -444,12 +444,35 @@ let OPINIONES=[
  {nombre:'Sandii V.',opinion:'Galletas super frescas y bien decoradas, la recomiendo mucho.',estrellas:'',fuente:'Facebook',fecha:'22 de mayo de 2026',enlace:'https://www.facebook.com/POSTRES.MEA.CULPA/reviews'}
 ];
 const OPINIONES_CSV='';
+// ===== Reseñas de Google en tiempo real =====
+// Con una llave de Google Maps (Places API) la página trae calificación y reseñas al abrirse.
+// La llave se crea en la cuenta de Google Cloud de Mea Culpa y se restringe a la dirección de esta página.
+const GOOGLE_MAPS_KEY='';
+const PLACE_ID='ChIJe3E4P9ABzoURngJltL7sX2M';
 const drawRevs=()=>{const L=document.getElementById('rlist');if(!L)return;
   L.innerHTML=OPINIONES.filter(o=>o.opinion).map((o,i)=>{const n=Math.round(Number(o.estrellas)||0);return`<article class="rv-card"><q>${esc(o.opinion)}</q>
    <div>${n?`<span style="color:#d4a53e;letter-spacing:2px">${'★'.repeat(n)}</span>`:'<span style="color:var(--soft);font-size:14px">Recomienda Mea Culpa</span>'}</div>
    <div class="who"><span class="av" style="background:${['#C3B4D6','#E5A6AB','#F3CE79'][i%3]}">${esc((o.nombre||'?')[0])}</span><span><b>${esc(o.nombre)}</b>${esc(o.fecha||'')}</span></div>
    ${o.enlace?`<a class="src" href="${esc(o.enlace)}">Ver en ${esc(o.fuente||'la fuente')} →</a>`:`<span class="src">${esc(o.fuente||'')}</span>`}</article>`}).join('')};
 drawRevs();
+const liveGoogle=async()=>{
+  if(!GOOGLE_MAPS_KEY)return;
+  const KEY='mc-greviews',apply=g=>{if(!g)return;
+    document.getElementById('gscore').textContent=Number(g.rating).toFixed(1);
+    document.getElementById('gcount').textContent=`(${g.count} ${g.count===1?'reseña':'reseñas'})`;
+    if(g.reviews.length){OPINIONES=[...g.reviews,...OPINIONES.filter(o=>o.fuente!=='Google')];drawRevs();reveal()}};
+  // Guarda la última consulta 30 min para no pagar una llamada por cada visita
+  try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&Date.now()-c.t<18e5){apply(c.g);return}}catch(e){}
+  await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_KEY)}&v=weekly&language=es&loading=async&callback=__mcMaps`;window.__mcMaps=ok;sc.onerror=ko;document.head.appendChild(sc)});
+  const {Place}=await google.maps.importLibrary('places');
+  const pl=new Place({id:PLACE_ID,requestedLanguage:'es'});
+  await pl.fetchFields({fields:['rating','userRatingCount','reviews']});
+  const g={rating:pl.rating||0,count:pl.userRatingCount||0,reviews:(pl.reviews||[]).map(r=>{const nm=(r.authorAttribution&&r.authorAttribution.displayName)||'Cliente',pt=nm.split(' ');
+    return{nombre:pt[0]+(pt[1]?' '+pt[1][0]+'.':''),opinion:(r.originalText||r.text||'').toString(),estrellas:String(r.rating||''),fuente:'Google',fecha:r.relativePublishTimeDescription||'',enlace:r.googleMapsURI||'https://www.google.com/maps/place/?q=place_id:'+PLACE_ID}}).filter(r=>r.opinion)};
+  try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),g}))}catch(e){}
+  apply(g);
+};
+liveGoogle().catch(()=>{});
 if(OPINIONES_CSV)fetch(OPINIONES_CSV).then(r=>r.text()).then(t=>{const rows=parseCSV(t).map(x=>({nombre:x.nombre,opinion:x.opinion,estrellas:x.estrellas,fuente:x.fuente,fecha:x.fecha,enlace:x.enlace}));if(rows.length){OPINIONES=rows;drawRevs();reveal()}}).catch(()=>{});
 // Galería de eventos pasados
 {const rail=document.getElementById('rail'),go=d=>{const f=rail.querySelector('figure');rail.scrollBy({left:d*(f.offsetWidth+18),behavior:still?'auto':'smooth'})};
