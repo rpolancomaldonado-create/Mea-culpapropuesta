@@ -66,7 +66,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 <nav><div class="wrap">
   <img class="mk" src="slice.png" alt="Símbolo de Mea Culpa: una rebanada de pastel con un corazón">
   <b>Mea Culpa<small>Repostería</small></b>
-  <div class="lk"><a href="#catalogo">Catálogo</a><a href="disena.html">Diseña tu pastel</a><a href="#personalizados">Personalizados</a><a href="#talleres">Talleres</a></div>
+  <div class="lk"><a href="#catalogo">Catálogo</a><a href="#ocasiones">Ocasiones</a><a href="disena.html">Diseña tu pastel</a><a href="#personalizados">Personalizados</a><a href="#talleres">Talleres</a></div>
   <a class="btn wa" href="#" data-msg="Hola, vi su página y quiero hacer un pedido. ¿Qué tienen disponible esta semana?"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg><span>Pedir por WhatsApp</span></a>
 </div></nav>
 
@@ -179,6 +179,89 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
     <div class="chips" id="chips"></div>
   </div>
   <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#ocasiones{padding:24px 0 72px}
+#ocasiones .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:end;margin-bottom:34px}
+#ocasiones h2{font-size:clamp(36px,4.8vw,56px)}
+#ocasiones h2 em{font-weight:400;color:#b5677a}
+#ocasiones .top p{color:var(--soft);font-size:18px;margin:0}
+.oc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ocard{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.ocard:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(70,40,63,.55)}
+.ocard .im{aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center}
+.ocard .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.ocard:hover .im img{transform:scale(1.07)}
+.ocard .im svg{width:46%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ocard:hover .im svg{transform:rotate(-6deg) scale(1.06)}
+.ocard .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ocard h3{font-size:24px;font-weight:600}
+.ocard p{margin:0;color:var(--soft);font-size:16px;flex:1}
+.ocard ul{margin:0;padding:0;list-style:none;font-size:14px;display:flex;flex-wrap:wrap;gap:6px}
+.ocard li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.ocard .acts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.ocard .btn{width:100%;font-size:15px;min-height:46px}
+@media(max-width:1060px){.oc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.oc{grid-template-columns:1fr}#ocasiones .top{grid-template-columns:1fr}}
+.past{padding:0 0 88px}
+.past .hd{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.past h2{font-size:clamp(30px,3.8vw,44px)}
+.past .hd p{margin:6px 0 0;color:var(--soft)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;transition:background .25s,color .25s}
+.arrows button:hover{background:var(--cir);color:#FFF8ED}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 16px;margin:0 -22px;scrollbar-width:thin}
+.rail figure{flex:0 0 clamp(240px,28vw,330px);min-width:0;margin:0;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.rail img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.rail figcaption{padding:14px 16px 16px;font-size:15px}
+.rail figcaption b{display:block;font:600 18px Fraunces,serif;margin-bottom:2px}
+.rail figcaption span{color:var(--soft)}
+</style>
+<section id="ocasiones"><div class="wrap">
+  <div class="top">
+    <h2>Mea Culpa te acompaña en tus <em>mejores eventos</em></h2>
+    <p>Pasteles, mesas de postres, cupcakes y galletas hechos a la medida de tu celebración. Platícanos tu idea y la convertimos en el postre que todos van a recordar.</p>
+  </div>
+  <div class="oc">
+    <article class="ocard">
+      <div class="im" style="background:var(--lav)"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14,70 L24,26 L44,52 L60,14 L76,52 L96,26 L106,70Z" fill="#F3CE79" stroke="#46283F" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="68" width="92" height="12" rx="4" fill="#F3CE79" stroke="#46283F" stroke-width="3"/><circle cx="60" cy="14" r="6" fill="#E5A6AB" stroke="#46283F" stroke-width="2.5"/><circle cx="24" cy="26" r="4.5" fill="#fff" stroke="#46283F" stroke-width="2.5"/><circle cx="96" cy="26" r="4.5" fill="#fff" stroke="#46283F" stroke-width="2.5"/><circle cx="60" cy="56" r="5" fill="#E5A6AB"/></svg></div>
+      <div class="bd"><h3>XV años</h3><p>El pastel de varios pisos que se roba la foto, con los colores, el nombre y el estilo de la quinceañera.</p>
+        <ul><li>Pastel de pisos</li><li>Mesa de postres</li><li>Galletas con nombre</li></ul>
+        <div class="acts"><a class="btn wa" href="#" data-msg="Hola, quiero cotizar postres para unos XV años. Es el día ___ para ___ invitados.">Cotizar mis XV años</a></div></div>
+    </article>
+    <article class="ocard">
+      <div class="im"><img src="fotos/pastel-fiesta.jpg" alt="Pastel de fiesta decorado con perlas de colores y moños morados" loading="lazy"></div>
+      <div class="bd"><h3>Cumpleaños</h3><p>Del pastel con velas para la familia a cupcakes para toda la oficina, con tu tema y tu frase.</p>
+        <ul><li>Pasteles temáticos</li><li>Cupcakes</li><li>Tu imagen y tu frase</li></ul>
+        <div class="acts"><a class="btn" href="disena.html">Diseñar mi pastel</a><a class="btn alt wa" href="#" data-msg="Hola, quiero cotizar un pastel de cumpleaños. Es el día ___ para ___ personas.">Cotizar por WhatsApp</a></div></div>
+    </article>
+    <article class="ocard">
+      <div class="im" style="background:var(--rosa)"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="46" cy="54" r="22" fill="none" stroke="#F3CE79" stroke-width="7"/><circle cx="46" cy="54" r="22" fill="none" stroke="#46283F" stroke-width="2.5" stroke-dasharray="0" opacity=".9" transform="scale(1)" style="mix-blend-mode:multiply"/><circle cx="74" cy="54" r="22" fill="none" stroke="#FFF8ED" stroke-width="7"/><circle cx="74" cy="54" r="22" fill="none" stroke="#46283F" stroke-width="2.5"/><path d="M74,26 l-7,-9 h14z" fill="#C3B4D6" stroke="#46283F" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+      <div class="bd"><h3>Bodas</h3><p>Pastel de pisos y mesa de dulces que combinan con la decoración y la paleta de tu boda.</p>
+        <ul><li>Pastel de pisos</li><li>Mesa de dulces</li><li>Recuerdos para invitados</li></ul>
+        <div class="acts"><a class="btn wa" href="#" data-msg="Hola, quiero cotizar el pastel y la mesa de dulces para mi boda. Es el día ___ para ___ invitados.">Cotizar mi boda</a></div></div>
+    </article>
+    <article class="ocard">
+      <div class="im"><img src="fotos/cupcakes-personalizados.jpg" alt="Cupcakes azules con el logo de una empresa" loading="lazy"></div>
+      <div class="bd"><h3>Eventos privados y empresariales</h3><p>Cupcakes y galletas con el logo de tu empresa para juntas, lanzamientos, capacitaciones y regalos de fin de año.</p>
+        <ul><li>Con tu logo</li><li>Por volumen</li><li>Cajas para regalo</li></ul>
+        <div class="acts"><a class="btn wa" href="#" data-msg="Hola, quiero cotizar postres con el logo de mi empresa para un evento. Es el día ___ para ___ personas.">Cotizar para mi empresa</a></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="past"><div class="wrap">
+  <div class="hd"><div><h2>Eventos y pedidos que ya hicimos</h2><p>Algunos trabajos recientes de Mea Culpa, tomados de su página de Facebook.</p></div>
+    <div class="arrows"><button type="button" id="pprev" aria-label="Anterior">←</button><button type="button" id="pnext" aria-label="Siguiente">→</button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Galería de eventos pasados">
+    <figure><img src="fotos/cupcakes-personalizados.jpg" alt="Cupcakes con logo de empresa" loading="lazy"><figcaption><b>Cupcakes corporativos</b><span>Con el logo de la empresa en cada pieza</span></figcaption></figure>
+    <figure><img src="fotos/pastel-fiesta.jpg" alt="Pastel de fiesta con perlas de colores" loading="lazy"><figcaption><b>Pastel de fiesta</b><span>Perlas de colores, estrellas y moños</span></figcaption></figure>
+    <figure><img src="fotos/galletas.jpg" alt="Galletas decoradas en forma de cerdito" loading="lazy"><figcaption><b>Galletas temáticas</b><span>Decoradas a mano, pieza por pieza</span></figcaption></figure>
+    <figure><img src="fotos/pastel-zanahoria.jpg" alt="Pastel de zanahoria con nuez" loading="lazy"><figcaption><b>Pastel de zanahoria</b><span>Con nuez y zanahorias de fondant</span></figcaption></figure>
+    <figure><img src="fotos/pan-temporada.jpg" alt="Pan de Reyes decorado" loading="lazy"><figcaption><b>Temporada de Reyes</b><span>Roscas y pan dulce decorado</span></figcaption></figure>
+    <figure><img src="fotos/tarta-fresa.jpg" alt="Pastel cubierto de fresas" loading="lazy"><figcaption><b>Pastel de fresas</b><span>Fresas frescas y crema</span></figcaption></figure>
+  </div>
 </div></section>
 
 <style>
@@ -299,7 +382,7 @@ const msg=i=>`Hola, me interesa: ${i.nombre}. ${M[String(i.categoria||'').toLowe
 let cat='Todo';
 
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-const reveal = () => document.querySelectorAll('.invita .wrap,.name .w,.name p,.steps h2,.steps .sub,.steps li,.ch,.p,.box,footer .wrap>*').forEach((el,i)=>{if(!el.classList.contains('rv')||!el.dataset.o){el.classList.add('rv');el.dataset.o=1;el.style.transitionDelay=(el.matches('.p,.steps li')?(i%4)*90:0)+'ms';io.observe(el)}});
+const reveal = () => document.querySelectorAll('#ocasiones .top,.ocard,.past .hd,.invita .wrap,.name .w,.name p,.steps h2,.steps .sub,.steps li,.ch,.p,.box,footer .wrap>*').forEach((el,i)=>{if(!el.classList.contains('rv')||!el.dataset.o){el.classList.add('rv');el.dataset.o=1;el.style.transitionDelay=(el.matches('.p,.steps li')?(i%4)*90:0)+'ms';io.observe(el)}});
 
 const draw = () => {
   const cats=['Todo',...new Set(items.map(i=>i.categoria).filter(Boolean))];
@@ -324,6 +407,10 @@ const nav=document.querySelector('nav');addEventListener('scroll',()=>nav.classL
 const parseCSV = t => {const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}const h=r.shift().map(x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase());return r.map(x=>Object.fromEntries(h.map((k,j)=>[k,(x[j]||'').trim()])))};
 
 
+// Galería de eventos pasados
+{const rail=document.getElementById('rail'),go=d=>{const f=rail.querySelector('figure');rail.scrollBy({left:d*(f.offsetWidth+18),behavior:still?'auto':'smooth'})};
+document.getElementById('pprev').addEventListener('click',()=>go(-1));document.getElementById('pnext').addEventListener('click',()=>go(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}})}
 // Barra de progreso y parallax suave
 const pg=document.getElementById('pg'),abg=document.querySelector('.art .bg'),seal=document.querySelector('.seal');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
