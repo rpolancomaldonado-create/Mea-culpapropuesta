@@ -217,6 +217,26 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .rail figcaption{padding:14px 16px 16px;font-size:15px}
 .rail figcaption b{display:block;font:600 18px Fraunces,serif;margin-bottom:2px}
 .rail figcaption span{color:var(--soft)}
+.revs{margin-top:44px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:28px;align-items:start}
+.score{background:var(--cir);color:#FFF8ED;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.score h3{font-size:26px;color:#FFF8ED}
+.score .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,248,237,.2)}
+.score .row b{font:600 30px Fraunces,serif;flex:none;min-width:2.6em}
+.score .row span{font-size:14px;color:#dccbd7;line-height:1.35}
+.score .row a{color:#FFF8ED}
+.score .stars{color:var(--mant);letter-spacing:2px;font-size:15px}
+.score .btn{background:var(--mant);color:#46283F;font-size:15px;min-height:46px}
+.score .btn.alt{background:transparent;color:#FFF8ED;box-shadow:inset 0 0 0 1.5px rgba(255,248,237,.6)}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.rv-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;position:relative}
+.rv-card::before{content:"“";position:absolute;top:-6px;right:20px;font:400 90px/1 Fraunces,serif;color:var(--rosa);opacity:.55}
+.rv-card q{padding-right:34px;font:italic 500 20px/1.35 Fraunces,serif;quotes:none}
+.rv-card .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-top:auto}
+.rv-card .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#46283F;background:var(--lav)}
+.rv-card .who b{display:block;color:var(--ink);font-size:15px}
+.rv-card .src{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--soft);text-decoration:none}
+.rv-card .src:hover{color:var(--ink)}
+@media(max-width:820px){.revs{grid-template-columns:1fr}}
 </style>
 <section id="ocasiones"><div class="wrap">
   <div class="top">
@@ -252,7 +272,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 </div></section>
 
 <section class="past"><div class="wrap">
-  <div class="hd"><div><h2>Eventos y pedidos que ya hicimos</h2><p>Algunos trabajos recientes de Mea Culpa, tomados de su página de Facebook.</p></div>
+  <div class="hd"><div><h2>Eventos y pedidos que ya hicimos</h2><p>Trabajos recientes de Mea Culpa y opiniones reales de sus clientes en Google y Facebook.</p></div>
     <div class="arrows"><button type="button" id="pprev" aria-label="Anterior">←</button><button type="button" id="pnext" aria-label="Siguiente">→</button></div></div>
   <div class="rail" id="rail" tabindex="0" aria-label="Galería de eventos pasados">
     <figure><img src="fotos/cupcakes-personalizados.jpg" alt="Cupcakes con logo de empresa" loading="lazy"><figcaption><b>Cupcakes corporativos</b><span>Con el logo de la empresa en cada pieza</span></figcaption></figure>
@@ -261,6 +281,16 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
     <figure><img src="fotos/pastel-zanahoria.jpg" alt="Pastel de zanahoria con nuez" loading="lazy"><figcaption><b>Pastel de zanahoria</b><span>Con nuez y zanahorias de fondant</span></figcaption></figure>
     <figure><img src="fotos/pan-temporada.jpg" alt="Pan de Reyes decorado" loading="lazy"><figcaption><b>Temporada de Reyes</b><span>Roscas y pan dulce decorado</span></figcaption></figure>
     <figure><img src="fotos/tarta-fresa.jpg" alt="Pastel cubierto de fresas" loading="lazy"><figcaption><b>Pastel de fresas</b><span>Fresas frescas y crema</span></figcaption></figure>
+  </div>
+  <div class="revs" id="opiniones">
+    <div class="score">
+      <h3>Lo que dicen nuestros clientes</h3>
+      <div class="row"><b id="gscore">5.0</b><span><span class="stars">★★★★★</span><br>en <a href="https://www.google.com/maps/place/?q=place_id:ChIJe3E4P9ABzoURngJltL7sX2M">Google Maps</a> (1 reseña)</span></div>
+      <div class="row"><b>1 de 1</b><span>personas que opinaron en <a href="https://www.facebook.com/POSTRES.MEA.CULPA/reviews">Facebook</a> nos recomienda</span></div>
+      <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJe3E4P9ABzoURngJltL7sX2M">Déjanos tu opinión en Google</a>
+      <a class="btn alt" href="https://www.facebook.com/POSTRES.MEA.CULPA/reviews">Recomiéndanos en Facebook</a>
+    </div>
+    <div class="rlist" id="rlist"></div>
   </div>
 </div></section>
 
@@ -382,7 +412,7 @@ const msg=i=>`Hola, me interesa: ${i.nombre}. ${M[String(i.categoria||'').toLowe
 let cat='Todo';
 
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-const reveal = () => document.querySelectorAll('#ocasiones .top,.ocard,.past .hd,.invita .wrap,.name .w,.name p,.steps h2,.steps .sub,.steps li,.ch,.p,.box,footer .wrap>*').forEach((el,i)=>{if(!el.classList.contains('rv')||!el.dataset.o){el.classList.add('rv');el.dataset.o=1;el.style.transitionDelay=(el.matches('.p,.steps li')?(i%4)*90:0)+'ms';io.observe(el)}});
+const reveal = () => document.querySelectorAll('#ocasiones .top,.ocard,.past .hd,.score,.rv-card,.invita .wrap,.name .w,.name p,.steps h2,.steps .sub,.steps li,.ch,.p,.box,footer .wrap>*').forEach((el,i)=>{if(!el.classList.contains('rv')||!el.dataset.o){el.classList.add('rv');el.dataset.o=1;el.style.transitionDelay=(el.matches('.p,.steps li')?(i%4)*90:0)+'ms';io.observe(el)}});
 
 const draw = () => {
   const cats=['Todo',...new Set(items.map(i=>i.categoria).filter(Boolean))];
@@ -407,6 +437,20 @@ const nav=document.querySelector('nav');addEventListener('scroll',()=>nav.classL
 const parseCSV = t => {const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}const h=r.shift().map(x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase());return r.map(x=>Object.fromEntries(h.map((k,j)=>[k,(x[j]||'').trim()])))};
 
 
+// Opiniones de clientes (reales, copiadas de Google Maps y Facebook).
+// Para agregar más: súmalas aquí o en la pestaña "Opiniones" de la hoja (columnas Nombre, Opinión, Estrellas, Fuente, Fecha, Enlace) y pega su enlace CSV en OPINIONES_CSV.
+let OPINIONES=[
+ {nombre:'Deborah C.',opinion:'Súper ricos las empanadas y los panques.',estrellas:'5',fuente:'Google',fecha:'Julio 2026',enlace:'https://www.google.com/maps/place/?q=place_id:ChIJe3E4P9ABzoURngJltL7sX2M'},
+ {nombre:'Sandii V.',opinion:'Galletas super frescas y bien decoradas, la recomiendo mucho.',estrellas:'',fuente:'Facebook',fecha:'22 de mayo de 2026',enlace:'https://www.facebook.com/POSTRES.MEA.CULPA/reviews'}
+];
+const OPINIONES_CSV='';
+const drawRevs=()=>{const L=document.getElementById('rlist');if(!L)return;
+  L.innerHTML=OPINIONES.filter(o=>o.opinion).map((o,i)=>{const n=Math.round(Number(o.estrellas)||0);return`<article class="rv-card"><q>${esc(o.opinion)}</q>
+   <div>${n?`<span style="color:#d4a53e;letter-spacing:2px">${'★'.repeat(n)}</span>`:'<span style="color:var(--soft);font-size:14px">Recomienda Mea Culpa</span>'}</div>
+   <div class="who"><span class="av" style="background:${['#C3B4D6','#E5A6AB','#F3CE79'][i%3]}">${esc((o.nombre||'?')[0])}</span><span><b>${esc(o.nombre)}</b>${esc(o.fecha||'')}</span></div>
+   ${o.enlace?`<a class="src" href="${esc(o.enlace)}">Ver en ${esc(o.fuente||'la fuente')} →</a>`:`<span class="src">${esc(o.fuente||'')}</span>`}</article>`}).join('')};
+drawRevs();
+if(OPINIONES_CSV)fetch(OPINIONES_CSV).then(r=>r.text()).then(t=>{const rows=parseCSV(t).map(x=>({nombre:x.nombre,opinion:x.opinion,estrellas:x.estrellas,fuente:x.fuente,fecha:x.fecha,enlace:x.enlace}));if(rows.length){OPINIONES=rows;drawRevs();reveal()}}).catch(()=>{});
 // Galería de eventos pasados
 {const rail=document.getElementById('rail'),go=d=>{const f=rail.querySelector('figure');rail.scrollBy({left:d*(f.offsetWidth+18),behavior:still?'auto':'smooth'})};
 document.getElementById('pprev').addEventListener('click',()=>go(-1));document.getElementById('pnext').addEventListener('click',()=>go(1));
