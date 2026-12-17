@@ -6,7 +6,8 @@ Proyecto del Programa de Asesoramiento Empresarial, Capítulo Universitario COPA
 
 ## Archivos
 
-- `index.html`: la página completa (estilos y código incluidos).
+- `index.html`: la página principal (estilos y código incluidos).
+- `disena.html`: la página "Diseña tu pastel", con el configurador interactivo.
 - `fotos/`: fotos de los productos.
 - `slice.png` y `slice-light.png`: símbolo de la rebanada (ruta 02 del rebranding).
 
