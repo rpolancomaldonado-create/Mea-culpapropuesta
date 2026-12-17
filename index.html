@@ -1,505 +1,152 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mea Culpa Repostería · Propuesta de rebranding</title>
-<meta name="claude:search" content="Propuesta de página web con nueva identidad para una repostería gourmet. Catálogo con fotos, filtros por categoría y pedidos por WhatsApp con mensaje ya escrito. Estilo elegante en vainilla, ciruela, lavanda y rosa, con títulos en serif y una rebanada de pastel como símbolo. Parecido a la página de una pastelería fina.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* Paleta del rebranding: Lavanda suave, Rosa guayaba, Mantequilla, Vainilla, Ciruela */
-:root{color-scheme:light dark;
---lav:#C3B4D6;--rosa:#E5A6AB;--mant:#F3CE79;--vain:#FFF8ED;--cir:#46283F;
---bg:light-dark(#FFF8ED,#2a1826);--ink:light-dark(#46283F,#FFF8ED);--soft:light-dark(#7a5f73,#d9c8d6);
---card:light-dark(#ffffff,#36202f);--line:light-dark(#ecdfd0,#4d3346)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--cir);color:#FFF8ED;font-weight:700;font-size:17px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(70,40,63,.6)}
-.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
-.btn svg{width:22px;height:22px;flex:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--rosa);outline-offset:3px}
-html{scroll-padding-top:84px;scroll-behavior:smooth}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes drip{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.35)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-@keyframes ldout{0%,60%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@keyframes ldmk{0%{opacity:0;transform:translateY(14px) scale(.9)}40%{opacity:1;transform:none}100%{opacity:1;transform:scale(1.04)}}
-@keyframes word{from{transform:translateY(105%)}to{transform:none}}
-@keyframes letter{from{opacity:0;transform:translateY(.4em) rotate(6deg)}to{opacity:1;transform:none}}
-#ld{position:fixed;inset:0;z-index:50;background:var(--vain);display:grid;place-items:center;animation:ldout 1.5s ease forwards;pointer-events:none}
-#ld img{width:110px;animation:ldmk 1.2s cubic-bezier(.2,.8,.2,1) both}
-#pg{position:fixed;top:0;left:0;right:0;height:3px;background:var(--mant);transform-origin:0 50%;transform:scaleX(0);z-index:20}
-.btn{position:relative;overflow:hidden}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,248,237,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
-.btn:hover::after{transform:translateX(120%)}
-.w1{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
-.w1>span{display:inline-block;animation:word 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(1.1s + var(--i)*90ms)}
-.lt{display:inline-block;opacity:0}
-.in .lt{animation:letter .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}#ld{display:none}.lt{opacity:1}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mea Culpa Repostería · Pasteles personalizados en Tlalpan, CDMX</title>
+<meta name="description" content="Descubre pasteles, cupcakes y galletas artesanales de Mea Culpa en Tlalpan Centro. Diseña tu pastel y solicita una cotización por WhatsApp.">
+<meta name="theme-color" content="#fff8ed">
+<link rel="icon" href="slice.png">
+<link rel="preload" href="assets/fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fresa.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="eventos.css">
+<script defer src="config.js"></script><script defer src="letras.js"></script><script defer src="pastel.js"></script>
+<script defer src="tienda.js"></script><script defer src="eventos.js"></script><script defer src="resenas.js"></script>
 </head>
-<body>
-<div id="ld" aria-hidden="true"><img src="slice.png" alt=""></div>
-<div id="pg" aria-hidden="true"></div>
-
-<style>
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
-nav.sh{box-shadow:0 8px 24px -18px rgba(70,40,63,.5)}
-nav .wrap{display:flex;align-items:center;gap:14px;min-height:72px}
-nav .mk{width:42px;height:auto}
-nav b{font:700 24px Fraunces,serif;margin-right:auto;display:flex;flex-direction:column;line-height:1}
-nav b small{font:500 11px "DM Sans",sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:5px;color:var(--soft)}
-nav .lk{display:flex;gap:26px;font-weight:500}nav .lk a{text-decoration:none}nav .lk a:hover{color:#b5677a}
-nav .btn{min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:780px){nav .lk{display:none}nav .btn span{display:none}nav .btn{padding:0 12px}}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav .mk{content:url(slice-light.png)}}
-:root[data-theme=dark] nav .mk{content:url(slice-light.png)}
-</style>
-<nav><div class="wrap">
-  <img class="mk" src="slice.png" alt="Símbolo de Mea Culpa: una rebanada de pastel con un corazón">
-  <b>Mea Culpa<small>Repostería</small></b>
-  <div class="lk"><a href="#catalogo">Catálogo</a><a href="#ocasiones">Ocasiones</a><a href="disena.html">Diseña tu pastel</a><a href="#personalizados">Personalizados</a><a href="#talleres">Talleres</a></div>
-  <a class="btn wa" href="#" data-msg="Hola, vi su página y quiero hacer un pedido. ¿Qué tienen disponible esta semana?"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg><span>Pedir por WhatsApp</span></a>
-</div></nav>
-
-<style>
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:72px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--soft);margin-bottom:22px}
-.eyebrow i{width:28px;height:1.5px;background:var(--rosa)}
-.hero h1{font-size:clamp(40px,5.4vw,68px);font-weight:600}
-.hero h1 em{font-style:italic;font-weight:400}
-.hero p{font-size:19px;max-width:34ch;color:var(--soft);margin:22px 0 32px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero>*{animation:none}.hero .wrap>div>*{animation:up .9s cubic-bezier(.2,.8,.2,1) 1s both}
-.hero .wrap>div>*:nth-child(3){animation-delay:1.55s}.hero .wrap>div>*:nth-child(4){animation-delay:1.7s}.hero h1{animation:none!important}
-.art{position:relative;justify-self:center;width:min(100%,480px);aspect-ratio:4/5;animation:up 1.1s cubic-bezier(.2,.8,.2,1) 1.2s both}
-.art .bg{position:absolute;inset:8% 0 0 12%;background:var(--lav);border-radius:240px 240px 28px 28px}
-.art .ph{position:absolute;inset:0 12% 8% 0;border-radius:240px 240px 28px 28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(70,40,63,.55)}
-.art .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.2s ease,transform 6s ease-out}
-.art .ph img.on{opacity:1;transform:scale(1.02)}
-.cap{position:absolute;left:6%;bottom:12%;background:var(--vain);color:var(--cir);font:600 15px Fraunces,serif;padding:8px 16px;border-radius:999px;box-shadow:0 10px 24px -14px rgba(70,40,63,.6);transition:opacity .4s}
-.cap.fade{opacity:0}
-.seal{position:absolute;right:-2%;bottom:14%;width:118px;height:118px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;animation:float 6s ease-in-out infinite;box-shadow:0 14px 30px -16px rgba(70,40,63,.6)}
-.seal img{width:62px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:32px}.art{width:min(86%,380px);order:-1}.seal{width:92px;height:92px}.seal img{width:48px}}
-</style>
-<header class="hero"><div class="wrap">
-  <div>
-    <span class="eyebrow"><i></i>Tlalpan Centro · CDMX</span>
-    <h1 aria-label="Por mea culpa cederé ante el antojo"><span class="w1"><span style="--i:0">Por</span></span> <span class="w1"><span style="--i:1"><em>mea</em></span></span> <span class="w1"><span style="--i:2"><em>culpa</em></span></span> <span class="w1"><span style="--i:3">cederé</span></span> <span class="w1"><span style="--i:4">ante</span></span> <span class="w1"><span style="--i:5">el</span></span> <span class="w1"><span style="--i:6">antojo</span></span></h1>
-    <p>Repostería gourmet hecha con ingredientes de alta calidad.</p>
-    <div class="cta"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn alt" href="disena.html">Diseña tu pastel</a><a class="btn alt wa" href="#" data-msg="Hola, quiero cotizar un pedido personalizado. Es para (cumpleaños / empresa / evento), el día ___ y para ___ personas.">Pedido personalizado</a></div>
+<body id="inicio">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.1 7.5h15.8L21 21H3L4.1 7.5Z"/><path d="M8 10V6a4 4 0 018 0v4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M3 21v-9q0-2 2-2h14q2 0 2 2v9m-20 0h22M6 10V7m6 3V7m6 3V7M3 15q1.5-2.4 4.5 0t4.5 0q2-2.2 4.5 0t4.5 0M6 4v-1m6 1V2m6 2V3"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 9a8.5 8.5 0 1 1 .8 8"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M3 17v3q0 1 1 1h16q1 0 1-1v-3M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-pic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 4-4 3 3 5-6 6 7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1 1-5ZM14 6l4 4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21S2 14 2 8c0-6 7-7 10-2 3-5 10-4 10 2 0 6-10 13-10 13Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M3 12H1m22 0h-2M12 3V1m0 22v-2M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol></defs></svg>
+<a href="#principal" class="skip">Saltar al contenido</a>
+<header id="cabecera">
+<div class="wrap top">
+<a class="brand" href="#inicio"><img src="slice.png" alt="" width="55" height="52"><span>Mea Culpa<small>Repostería</small></span></a>
+<nav aria-label="Navegación principal" id="nav"><a href="#catalogo">Catálogo</a><a href="disena.html">Diseña tu pastel</a><a href="#ocasiones">Eventos</a><a href="#opiniones">Reseñas</a><a href="#talleres">Talleres</a></nav>
+<div class="actions">
+<a class="btn whats" aria-label="Pedir por WhatsApp" data-wa="Hola, vi su página y quiero hacer un pedido. ¿Qué tienen disponible esta semana?"><svg aria-hidden="true" class="ico"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+<button id="bag" class="round" aria-label="Ver mi pedido"><svg aria-hidden="true" class="ico"><use href="#i-bag"/></svg><span id="count" hidden></span></button>
+<button id="menu" class="round" aria-label="Menú" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico"><use href="#i-menu"/></svg></button>
+</div>
+</div>
+</header>
+<main id="principal">
+<section class="hero" aria-label="Pasteles destacados" aria-roledescription="carrusel">
+<div class="views">
+<img class="on" src="assets/fresa.webp" alt="Pastel de fresas con crema sobre un pedestal" fetchpriority="high">
+<img src="assets/zanahoria.webp" alt="Pastel de zanahoria con nuez" aria-hidden="true">
+<img src="assets/durazno.webp" alt="Pastel de durazno con crema batida" aria-hidden="true">
+</div>
+<div class="wrap copy">
+<div class="intro">
+<span class="eyebrow"><svg aria-hidden="true" class="ico"><use href="#i-pin"/></svg> Tlalpan Centro, CDMX</span>
+<h1>Disfruta<br>sin culpa.<svg class="doodle" viewBox="0 0 83 78" fill="none" aria-hidden="true"><path d="M20 65C15 50-3 19 9 10C22 0 34 23 36 36C42 18 70 -4 76 14C82 32 42 53 20 65Z" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+<p>Pasteles, cupcakes y galletas hechos a mano para celebrar a tu manera.</p>
+<div class="buttons"><a class="btn" href="disena.html"><svg aria-hidden="true" class="ico"><use href="#i-cake"/></svg>Diseña tu pastel</a><a class="btn outline" href="#catalogo">Ver catálogo</a></div>
+</div>
+<div class="pager">
+<button aria-label="Pastel anterior" id="prev" class="round"><svg aria-hidden="true" class="ico"><use href="#i-left"/></svg></button>
+<div id="dots"><button aria-label="Pastel de fresas" aria-pressed="true"></button><button aria-label="Pastel de zanahoria" aria-pressed="false"></button><button aria-label="Pastel de durazno" aria-pressed="false"></button></div>
+<button aria-label="Pastel siguiente" id="next" class="round"><svg aria-hidden="true" class="ico"><use href="#i-right"/></svg></button>
+</div>
+</div>
+<svg class="seal" viewBox="0 0 150 150" aria-hidden="true">
+<path fill="var(--mant)" d="M143.10,69.92 Q147.00,75.00 143.10,80.08 Q139.20,85.17 141.34,91.21 Q143.48,97.25 138.20,100.88 Q132.92,104.51 133.08,110.91 Q133.25,117.32 127.11,119.14 Q120.96,120.96 119.14,127.11 Q117.32,133.25 110.91,133.08 Q104.51,132.92 100.88,138.20 Q97.25,143.48 91.21,141.34 Q85.17,139.20 80.08,143.10 Q75.00,147.00 69.92,143.10 Q64.83,139.20 58.79,141.34 Q52.75,143.48 49.12,138.20 Q45.49,132.92 39.09,133.08 Q32.68,133.25 30.86,127.11 Q29.04,120.96 22.89,119.14 Q16.75,117.32 16.92,110.91 Q17.08,104.51 11.80,100.88 Q6.52,97.25 8.66,91.21 Q10.80,85.17 6.90,80.08 Q3.00,75.00 6.90,69.92 Q10.80,64.83 8.66,58.79 Q6.52,52.75 11.80,49.12 Q17.08,45.49 16.92,39.09 Q16.75,32.68 22.89,30.86 Q29.04,29.04 30.86,22.89 Q32.68,16.75 39.09,16.92 Q45.49,17.08 49.12,11.80 Q52.75,6.52 58.79,8.66 Q64.83,10.80 69.92,6.90 Q75.00,3.00 80.08,6.90 Q85.17,10.80 91.21,8.66 Q97.25,6.52 100.88,11.80 Q104.51,17.08 110.91,16.92 Q117.32,16.75 119.14,22.89 Q120.96,29.04 127.11,30.86 Q133.25,32.68 133.08,39.09 Q132.92,45.49 138.20,49.12 Q143.48,52.75 141.34,58.79 Q139.20,64.83 143.10,69.92Z"/>
+<defs><path id="arco" d="M 75,75 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+<text><textPath href="#arco" textLength="276">HECHO A MANO • CON AMOR • </textPath></text>
+<image href="slice.png" x="49" y="50" width="52" height="49"/>
+</svg>
+<svg class="wave" aria-hidden="true" viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 22 Q90 -7 180 18 T360 18 T540 18 T720 18 T900 18 T1080 18 T1260 18 T1440 18 V41 H0Z"/></svg>
+</section>
+<section id="catalogo" class="wrap store">
+<h2>¿Qué se te antoja?</h2>
+<div id="cats" class="tabs" role="group" aria-label="Categorías"></div>
+<div id="grid" class="grid"></div>
+<button class="btn outline" id="more">Ver todo el catálogo <svg aria-hidden="true" class="ico"><use href="#i-down"/></svg></button>
+<p class="hint" id="recreations">Imágenes ilustrativas. Abre cada producto para ver las fotos disponibles del taller.</p>
+</section>
+<section id="invita" class="invitation">
+  <div class="wrap">
+    <div class="sample" id="example"></div>
+    <div class="invite-copy"><h2>Diseña tu pastel</h2>
+    <p>Elige el sabor, combina colores y prueba los adornos. Agrega tu foto y una frase para hacerlo tuyo.</p>
+    <a class="btn" href="disena.html"><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg>Empezar a diseñar</a></div>
   </div>
-  <div class="art">
-    <div class="bg"></div>
-    <div class="ph" id="slides"></div>
-    <div class="cap" id="cap" aria-live="polite"></div>
-    <div class="seal"><img src="slice.png" alt=""></div>
+</section>
+<section id="ocasiones" class="wrap">
+  <h2>¿Qué celebramos?</h2>
+  <div class="tabs" role="group" id="eventTabs" aria-label="Tipo de evento">
+    <button aria-pressed="true">XV años</button><button aria-pressed="false">Cumpleaños</button><button aria-pressed="false">Bodas</button><button aria-pressed="false">Empresas</button>
   </div>
-</div></header>
-
-<style>
-.name{background:var(--cir);color:#FFF8ED;padding:64px 0}
-.name .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
-.name .w{font:italic 400 clamp(44px,6vw,80px)/1 Fraunces,serif;color:var(--mant)}
-.name .w small{display:block;font:500 13px "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);margin-top:14px;font-style:normal}
-.name p{margin:0;font-size:19px;max-width:52ch;color:#efe2ea}
-.name p strong{color:#FFF8ED;font-family:Fraunces,serif;font-weight:600}
-.drop{display:inline-block;width:10px;height:16px;background:var(--rosa);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:top;animation:drip 3.2s ease-in-out infinite;margin-left:6px;vertical-align:-2px}
-@media(max-width:780px){.name .wrap{grid-template-columns:1fr;gap:20px}}
-</style>
-<section class="name"><div class="wrap">
-  <div class="w" aria-label="mea culpa"><span class="lt" style="--i:0">m</span><span class="lt" style="--i:1">e</span><span class="lt" style="--i:2">a</span><span class="lt" style="--i:3">&nbsp;</span><span class="lt" style="--i:4">c</span><span class="lt" style="--i:5">u</span><span class="lt" style="--i:6">l</span><span class="lt" style="--i:7">p</span><span class="lt" style="--i:8">a</span><span class="drop"></span><small>del latín · por mi culpa</small></div>
-  <p>Su nombre viene del latín y su promesa es la de siempre: <strong>Disfruta sin culpa.</strong></p>
-</div></section>
-
-<style>
-.steps{padding:80px 0 40px}
-.steps h2{font-size:clamp(32px,4vw,46px);text-align:center}
-.steps .sub{text-align:center;color:var(--soft);margin:12px auto 40px;max-width:52ch}
-.steps ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
-.steps li{padding:28px 24px;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
-.steps li:hover{transform:translateY(-4px);box-shadow:0 20px 40px -28px rgba(70,40,63,.5)}
-.steps i{display:block;font:italic 400 44px/1 Fraunces,serif;color:var(--rosa);margin-bottom:14px}
-.steps li:nth-child(2) i{color:#9d89bd}.steps li:nth-child(3) i{color:#d4a53e}.steps li:nth-child(4) i{color:var(--cir)}
-.steps strong{display:block;font:600 21px/1.2 Fraunces,serif;margin-bottom:6px}
-.steps span{color:var(--soft);font-size:16px}
-@media(max-width:1000px){.steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.steps ol{grid-template-columns:1fr}}
-</style>
-<section class="steps"><div class="wrap">
-  <h2>Pedir es así de fácil</h2>
-  <p class="sub">Hacemos pedidos personalizados para cumpleaños, empresas y cualquier antojo.</p>
-  <ol>
-    <li><i>i.</i><strong>Ves</strong><span>Revisa el catálogo con fotos y precios.</span></li>
-    <li><i>ii.</i><strong>Eliges</strong><span>Toca el producto que se te antoje.</span></li>
-    <li><i>iii.</i><strong>Habla con nuestros reposteros</strong><span>Te atienden por WhatsApp y personalizan tu pedido a tu gusto.</span></li>
-    <li><i>iv.</i><strong>Disfruta sin culpa</strong><span>Hecho a mano y con todo el amor de Mea Culpa. Por mea culpa, cede ante el antojo.</span></li>
-  </ol>
-</div></section>
-
-<style>
-#catalogo{padding:56px 0 88px}
-.ch{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:28px}
-.ch h2{font-size:clamp(38px,5vw,56px)}
-.note{font-size:14px;color:var(--soft);margin:8px 0 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.chips button:hover{border-color:var(--cir)}
-.chips button[aria-pressed=true]{background:var(--cir);color:#FFF8ED;border-color:var(--cir)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
-.p{display:flex;flex-direction:column;background:var(--card);border-radius:26px;overflow:hidden;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.p:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(70,40,63,.55)}
-.p.tl{transition:transform .15s ease-out,box-shadow .4s}
-.ph2{aspect-ratio:1;position:relative;overflow:hidden;display:grid;place-items:center}
-.ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.p:hover .ph2 img{transform:scale(1.07)}
-.ph2 .em{width:84px;opacity:.85}
-.ph2 small{position:absolute;bottom:12px;font-size:13px;color:var(--cir);opacity:.7}
-.pb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pb .cat{font-size:13px;color:var(--soft)}
-.pb h3{font-size:25px;font-weight:600}
-.pb p{margin:0;color:var(--soft);font-size:16px;flex:1}
-.pr{font:600 20px Fraunces,serif;margin:8px 0 12px}
-.pr small{font:500 14px "DM Sans",sans-serif;color:var(--soft)}
-.pr.ask{font:500 15px "DM Sans",sans-serif;color:#b5677a}
-.pb .btn{width:100%;font-size:16px;min-height:48px}
-.grid.swap .p{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
-</style>
-<section id="catalogo"><div class="wrap">
-  <div class="ch">
-    <div><h2>Catálogo</h2><p class="note">Productos y fotos tomados de su página de Facebook. Los precios se agregan en la hoja de Google cuando la empresa los confirme.</p></div>
-    <div class="chips" id="chips"></div>
+  <div aria-live="polite" id="eventPanel"></div>
+  <div id="personalizados">¿Tienes otra idea? <button id="customQuote" class="textbtn">Cotizar un pedido personalizado</button></div>
+</section>
+<section class="past wrap" aria-label="Galería de pedidos">
+  <div class="gallery-head"><h2>Del taller a tu fiesta</h2>
+   <div class="gallery-controls">
+    <button class="round" id="pprev" aria-label="Foto anterior"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button class="round" id="pnext" aria-label="Foto siguiente"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+   </div>
   </div>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<style>
-#ocasiones{padding:24px 0 72px}
-#ocasiones .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:end;margin-bottom:34px}
-#ocasiones h2{font-size:clamp(36px,4.8vw,56px)}
-#ocasiones h2 em{font-weight:400;color:#b5677a}
-#ocasiones .top p{color:var(--soft);font-size:18px;margin:0}
-.oc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.ocard{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.ocard:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(70,40,63,.55)}
-.ocard .im{aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center}
-.ocard .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.ocard:hover .im img{transform:scale(1.07)}
-.ocard .im svg{width:46%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.ocard:hover .im svg{transform:rotate(-6deg) scale(1.06)}
-.ocard .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.ocard h3{font-size:24px;font-weight:600}
-.ocard p{margin:0;color:var(--soft);font-size:16px;flex:1}
-.ocard ul{margin:0;padding:0;list-style:none;font-size:14px;display:flex;flex-wrap:wrap;gap:6px}
-.ocard li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.ocard .acts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-.ocard .btn{width:100%;font-size:15px;min-height:46px}
-@media(max-width:1060px){.oc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.oc{grid-template-columns:1fr}#ocasiones .top{grid-template-columns:1fr}}
-.past{padding:0 0 88px}
-.past .hd{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-.past h2{font-size:clamp(30px,3.8vw,44px)}
-.past .hd p{margin:6px 0 0;color:var(--soft)}
-.arrows{display:flex;gap:8px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;transition:background .25s,color .25s}
-.arrows button:hover{background:var(--cir);color:#FFF8ED}
-.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 16px;margin:0 -22px;scrollbar-width:thin}
-.rail figure{flex:0 0 clamp(240px,28vw,330px);min-width:0;margin:0;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.rail img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.rail figcaption{padding:14px 16px 16px;font-size:15px}
-.rail figcaption b{display:block;font:600 18px Fraunces,serif;margin-bottom:2px}
-.rail figcaption span{color:var(--soft)}
-.revs{margin-top:44px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:28px;align-items:start}
-.score{background:var(--cir);color:#FFF8ED;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.score h3{font-size:26px;color:#FFF8ED}
-.score .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,248,237,.2)}
-.score .row b{font:600 30px Fraunces,serif;flex:none;min-width:2.6em}
-.score .row span{font-size:14px;color:#dccbd7;line-height:1.35}
-.score .row a{color:#FFF8ED}
-.score .stars{color:var(--mant);letter-spacing:2px;font-size:15px}
-.score .btn{background:var(--mant);color:#46283F;font-size:15px;min-height:46px}
-.score .btn.alt{background:transparent;color:#FFF8ED;box-shadow:inset 0 0 0 1.5px rgba(255,248,237,.6)}
-.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.rv-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;position:relative}
-.rv-card::before{content:"“";position:absolute;top:-6px;right:20px;font:400 90px/1 Fraunces,serif;color:var(--rosa);opacity:.55}
-.rv-card q{padding-right:34px;font:italic 500 20px/1.35 Fraunces,serif;quotes:none}
-.rv-card .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-top:auto}
-.rv-card .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#46283F;background:var(--lav)}
-.rv-card .who b{display:block;color:var(--ink);font-size:15px}
-.rv-card .src{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--soft);text-decoration:none}
-.rv-card .src:hover{color:var(--ink)}
-@media(max-width:820px){.revs{grid-template-columns:1fr}}
-</style>
-<section id="ocasiones"><div class="wrap">
-  <div class="top">
-    <h2>Mea Culpa te acompaña en tus <em>mejores eventos</em></h2>
-    <p>Pasteles, mesas de postres, cupcakes y galletas hechos a la medida de tu celebración. Platícanos tu idea y la convertimos en el postre que todos van a recordar.</p>
+  <div id="rail" tabindex="0" aria-label="Fotos de pedidos de Mea Culpa">
+    <figure><button class="gallery-open"><img src="fotos/cupcakes-personalizados.jpg" alt="Cupcakes con logo de empresa" loading="lazy"></button><figcaption><b>Cupcakes corporativos</b><span>Con el logo de la empresa en cada pieza</span></figcaption></figure>
+    <figure><button class="gallery-open"><img src="fotos/pastel-fiesta.jpg" alt="Pastel de fiesta con perlas de colores" loading="lazy"></button><figcaption><b>Pastel de fiesta</b><span>Perlas de colores, estrellas y moños</span></figcaption></figure>
+    <figure><button class="gallery-open"><img src="fotos/galletas.jpg" alt="Galletas decoradas en forma de cerdito" loading="lazy"></button><figcaption><b>Galletas temáticas</b><span>Decoradas a mano, pieza por pieza</span></figcaption></figure>
+    <figure><button class="gallery-open"><img src="fotos/pastel-zanahoria.jpg" alt="Pastel de zanahoria con nuez" loading="lazy"></button><figcaption><b>Pastel de zanahoria</b><span>Con nuez y zanahorias de fondant</span></figcaption></figure>
+    <figure><button class="gallery-open"><img src="fotos/pan-temporada.jpg" alt="Pan de Reyes decorado" loading="lazy"></button><figcaption><b>Temporada de Reyes</b><span>Roscas y pan dulce decorado</span></figcaption></figure>
+    <figure><button class="gallery-open"><img src="fotos/tarta-fresa.jpg" alt="Pastel cubierto de fresas" loading="lazy"></button><figcaption><b>Pastel de fresas</b><span>Fresas frescas y crema</span></figcaption></figure>
   </div>
-  <div class="oc">
-    <article class="ocard">
-      <div class="im" style="background:var(--lav)"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14,70 L24,26 L44,52 L60,14 L76,52 L96,26 L106,70Z" fill="#F3CE79" stroke="#46283F" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="68" width="92" height="12" rx="4" fill="#F3CE79" stroke="#46283F" stroke-width="3"/><circle cx="60" cy="14" r="6" fill="#E5A6AB" stroke="#46283F" stroke-width="2.5"/><circle cx="24" cy="26" r="4.5" fill="#fff" stroke="#46283F" stroke-width="2.5"/><circle cx="96" cy="26" r="4.5" fill="#fff" stroke="#46283F" stroke-width="2.5"/><circle cx="60" cy="56" r="5" fill="#E5A6AB"/></svg></div>
-      <div class="bd"><h3>XV años</h3><p>El pastel de varios pisos que se roba la foto, con los colores, el nombre y el estilo de la quinceañera.</p>
-        <ul><li>Pastel de pisos</li><li>Mesa de postres</li><li>Galletas con nombre</li></ul>
-        <div class="acts"><a class="btn wa" href="#" data-msg="Hola, quiero cotizar postres para unos XV años. Es el día ___ para ___ invitados.">Cotizar mis XV años</a></div></div>
-    </article>
-    <article class="ocard">
-      <div class="im"><img src="fotos/pastel-fiesta.jpg" alt="Pastel de fiesta decorado con perlas de colores y moños morados" loading="lazy"></div>
-      <div class="bd"><h3>Cumpleaños</h3><p>Del pastel con velas para la familia a cupcakes para toda la oficina, con tu tema y tu frase.</p>
-        <ul><li>Pasteles temáticos</li><li>Cupcakes</li><li>Tu imagen y tu frase</li></ul>
-        <div class="acts"><a class="btn" href="disena.html">Diseñar mi pastel</a><a class="btn alt wa" href="#" data-msg="Hola, quiero cotizar un pastel de cumpleaños. Es el día ___ para ___ personas.">Cotizar por WhatsApp</a></div></div>
-    </article>
-    <article class="ocard">
-      <div class="im" style="background:var(--rosa)"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="46" cy="54" r="22" fill="none" stroke="#F3CE79" stroke-width="7"/><circle cx="46" cy="54" r="22" fill="none" stroke="#46283F" stroke-width="2.5" stroke-dasharray="0" opacity=".9" transform="scale(1)" style="mix-blend-mode:multiply"/><circle cx="74" cy="54" r="22" fill="none" stroke="#FFF8ED" stroke-width="7"/><circle cx="74" cy="54" r="22" fill="none" stroke="#46283F" stroke-width="2.5"/><path d="M74,26 l-7,-9 h14z" fill="#C3B4D6" stroke="#46283F" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
-      <div class="bd"><h3>Bodas</h3><p>Pastel de pisos y mesa de dulces que combinan con la decoración y la paleta de tu boda.</p>
-        <ul><li>Pastel de pisos</li><li>Mesa de dulces</li><li>Recuerdos para invitados</li></ul>
-        <div class="acts"><a class="btn wa" href="#" data-msg="Hola, quiero cotizar el pastel y la mesa de dulces para mi boda. Es el día ___ para ___ invitados.">Cotizar mi boda</a></div></div>
-    </article>
-    <article class="ocard">
-      <div class="im"><img src="fotos/cupcakes-personalizados.jpg" alt="Cupcakes azules con el logo de una empresa" loading="lazy"></div>
-      <div class="bd"><h3>Eventos privados y empresariales</h3><p>Cupcakes y galletas con el logo de tu empresa para juntas, lanzamientos, capacitaciones y regalos de fin de año.</p>
-        <ul><li>Con tu logo</li><li>Por volumen</li><li>Cajas para regalo</li></ul>
-        <div class="acts"><a class="btn wa" href="#" data-msg="Hola, quiero cotizar postres con el logo de mi empresa para un evento. Es el día ___ para ___ personas.">Cotizar para mi empresa</a></div></div>
-    </article>
-  </div>
-</div></section>
-
-<section class="past"><div class="wrap">
-  <div class="hd"><div><h2>Eventos y pedidos que ya hicimos</h2><p>Trabajos recientes de Mea Culpa y opiniones reales de sus clientes en Google y Facebook.</p></div>
-    <div class="arrows"><button type="button" id="pprev" aria-label="Anterior">←</button><button type="button" id="pnext" aria-label="Siguiente">→</button></div></div>
-  <div class="rail" id="rail" tabindex="0" aria-label="Galería de eventos pasados">
-    <figure><img src="fotos/cupcakes-personalizados.jpg" alt="Cupcakes con logo de empresa" loading="lazy"><figcaption><b>Cupcakes corporativos</b><span>Con el logo de la empresa en cada pieza</span></figcaption></figure>
-    <figure><img src="fotos/pastel-fiesta.jpg" alt="Pastel de fiesta con perlas de colores" loading="lazy"><figcaption><b>Pastel de fiesta</b><span>Perlas de colores, estrellas y moños</span></figcaption></figure>
-    <figure><img src="fotos/galletas.jpg" alt="Galletas decoradas en forma de cerdito" loading="lazy"><figcaption><b>Galletas temáticas</b><span>Decoradas a mano, pieza por pieza</span></figcaption></figure>
-    <figure><img src="fotos/pastel-zanahoria.jpg" alt="Pastel de zanahoria con nuez" loading="lazy"><figcaption><b>Pastel de zanahoria</b><span>Con nuez y zanahorias de fondant</span></figcaption></figure>
-    <figure><img src="fotos/pan-temporada.jpg" alt="Pan de Reyes decorado" loading="lazy"><figcaption><b>Temporada de Reyes</b><span>Roscas y pan dulce decorado</span></figcaption></figure>
-    <figure><img src="fotos/tarta-fresa.jpg" alt="Pastel cubierto de fresas" loading="lazy"><figcaption><b>Pastel de fresas</b><span>Fresas frescas y crema</span></figcaption></figure>
-  </div>
-  <div class="revs" id="opiniones">
-    <div class="score">
-      <h3>Lo que dicen nuestros clientes</h3>
-      <div class="row"><b id="gscore">5.0</b><span><span class="stars">★★★★★</span><br>en <a href="https://www.google.com/maps/place/?q=place_id:ChIJe3E4P9ABzoURngJltL7sX2M">Google Maps</a> <span id="gcount">(1 reseña)</span></span></div>
-      <div class="row"><b>1 de 1</b><span>personas que opinaron en <a href="https://www.facebook.com/POSTRES.MEA.CULPA/reviews">Facebook</a> nos recomienda</span></div>
-      <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJe3E4P9ABzoURngJltL7sX2M">Déjanos tu opinión en Google</a>
-      <a class="btn alt" href="https://www.facebook.com/POSTRES.MEA.CULPA/reviews">Recomiéndanos en Facebook</a>
+</section>
+<section id="opiniones"><div class="wrap reviews">
+  <div class="review-heading"><h2>Lo que dicen nuestros clientes</h2>
+    <div class="ratings">
+      <a href="https://www.google.com/maps/place/?q=place_id:ChIJe3E4P9ABzoURngJltL7sX2M" target="_blank" rel="noopener"><strong id="gscore"></strong> <span>Google Maps<br><span id="gcount"></span></span></a>
+      <a href="https://www.facebook.com/POSTRES.MEA.CULPA/reviews" target="_blank" rel="noopener"><strong class="fb">f</strong><span>Facebook<br><span id="fcount">1 recomendación</span></span></a>
     </div>
-    <div class="rlist" id="rlist"></div>
+  </div>
+  <div id="rlist"></div>
+  <div class="reviews-cta">
+    <h3>¿Ya probaste nuestros postres?</h3>
+    <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJe3E4P9ABzoURngJltL7sX2M" target="_blank" rel="noopener">Escribir reseña en Google</a>
+    <a class="btn outline" href="https://www.facebook.com/POSTRES.MEA.CULPA/reviews" target="_blank" rel="noopener">Recomendar en Facebook</a>
   </div>
 </div></section>
-
-<style>
-.invita{padding:8px 0 88px}
-.invita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--cir);color:#FFF8ED;border-radius:36px;padding:48px;overflow:hidden;position:relative}
-.invita h2{font-size:clamp(34px,4.4vw,52px);color:#FFF8ED}
-.invita p{color:#e6d6e1;font-size:18px;margin:14px 0 26px;max-width:42ch}
-.invita ul{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.invita li{background:rgba(255,248,237,.12);border-radius:999px;padding:6px 14px;font-size:14px}
-.invita .btn{background:var(--mant);color:#46283F}
-.mini{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:1;display:grid;place-items:center}
-.mini::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--lav)}
-.mini svg{position:relative;width:88%;height:auto;overflow:visible}
-.mini .t{transform-box:fill-box;transform-origin:50% 100%;animation:stack 6s cubic-bezier(.2,.9,.3,1.2) infinite}
-.mini .t2{animation-delay:.25s}.mini .t3{animation-delay:.5s}.mini .t4{animation-delay:.75s}
-@keyframes stack{0%{opacity:0;translate:0 -40px}10%,85%{opacity:1;translate:0 0}95%,100%{opacity:0;translate:0 0}}
-@media(max-width:820px){.invita .wrap{grid-template-columns:1fr;padding:32px 24px;border-radius:28px}.mini{width:min(80%,300px);order:-1}}
-</style>
-<section class="invita"><div class="wrap">
-  <div>
-    <h2>Diseña tu pastel</h2>
-    <p>Elige sabor, pisos, cobertura y decoración, sube tu imagen y escribe tu frase. Lo ves armarse en vivo y nos lo mandas por WhatsApp para cotizar.</p>
-    <ul><li>Tres vistas</li><li>16 decoraciones</li><li>Tu imagen y tu frase</li></ul>
-    <a class="btn" href="disena.html">Empezar a diseñar</a>
-  </div>
-  <div class="mini" aria-hidden="true">
-    <svg viewBox="0 0 300 300">
-      <ellipse cx="150" cy="262" rx="128" ry="20" fill="#FFF8ED"/>
-      <g class="t"><path d="M50,190 L50,255 A100,22 0 0 0 250,255 L250,190Z" fill="#E5A6AB"/><ellipse cx="150" cy="190" rx="100" ry="22" fill="#efc0c3"/></g>
-      <g class="t t2"><path d="M80,140 L80,195 A70,16 0 0 0 220,195 L220,140Z" fill="#FFF4E2"/><ellipse cx="150" cy="140" rx="70" ry="16" fill="#fffaf0"/></g>
-      <g class="t t3"><g transform="translate(150 132)"><circle cx="-38" r="9" fill="#d8323f"/><circle cx="-12" cy="-4" r="9" fill="#d8323f"/><circle cx="14" cy="-4" r="9" fill="#d8323f"/><circle cx="40" r="9" fill="#d8323f"/></g></g>
-      <g class="t t4"><rect x="146" y="88" width="8" height="40" rx="3" fill="#F3CE79"/><path d="M150,70 c6,8 5,14 0,15 c-5,-1 -6,-7 0,-15Z" fill="#F3A93B"/></g>
-    </svg>
-  </div>
-</div></section>
-
-<style>
-.duo{padding:0 0 88px}
-.duo .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-.box{border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:14px;color:#46283F;transition:transform .4s}
-.box:hover{transform:translateY(-4px)}
-.box:nth-child(1){background:var(--lav)}.box:nth-child(2){background:var(--rosa)}
-.box h2{font-size:clamp(30px,3.6vw,42px);font-weight:600}
-.box p{margin:0;font-size:18px}
-.box ul{margin:0;padding:0;list-style:none}.box li{padding:8px 0;border-top:1px solid rgba(70,40,63,.18)}
-.box .btn{align-self:flex-start;margin-top:auto}
-@media(max-width:780px){.duo .wrap{grid-template-columns:1fr}.box{padding:30px}}
-</style>
-<section class="duo"><div class="wrap">
-  <div class="box rv" id="personalizados">
-    <h2>Pedidos personalizados</h2>
-    <p>Cupcakes con tu logo, pasteles temáticos, galletas de temporada y mesas de dulces para cumpleaños, empresas y eventos. Platícanos tu idea y te cotizamos.</p>
-    <ul><li>Sabor, tamaño y decoración a tu gusto</li><li>Ingredientes de alta calidad</li><li>Cuéntanos la fecha y número de personas</li></ul>
-    <a class="btn wa" href="#" data-msg="Hola, quiero cotizar un pedido personalizado. Es para el día: ___ y para ___ personas.">Cotizar por WhatsApp</a>
-  </div>
-  <div class="box rv" id="talleres">
-    <h2>Talleres y clases</h2>
-    <p>Aprende con nosotros panadería, galletería y repostería gourmet, en grupo o en privado.</p>
-    <ul><li>Panadería y galletería</li><li>Decoración de galletas y cupcakes</li><li>Ideal para equipos de trabajo</li></ul>
-    <a class="btn wa" href="#" data-msg="Hola, me interesan los talleres de repostería. ¿Qué fechas tienen?">Preguntar por talleres</a>
-  </div>
-</div></section>
-
-<style>
-footer{background:var(--cir);color:#FFF8ED;padding:56px 0 40px}
-footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center}
-footer img{width:84px}
-footer h2{font-size:32px;color:#FFF8ED}
-footer h2 em{font-weight:400;color:var(--mant)}
-footer p{margin:6px 0;color:#dccbd7}
-footer .so{display:flex;flex-wrap:wrap;gap:10px}
-footer .so a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid rgba(255,248,237,.5);border-radius:999px;text-decoration:none;font-weight:500;transition:background .25s}
-footer .so a:hover{background:rgba(255,248,237,.12)}
-@media(max-width:780px){footer .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}footer .so{justify-content:center}}
-</style>
-<footer><div class="wrap">
-  <img src="slice-light.png" alt="">
-  <div>
-    <h2>Mea Culpa <em>Repostería</em></h2>
-    <p>Disfruta sin culpa. Tlalpan Centro, CDMX. Pedidos por WhatsApp: <span id="tel"></span></p>
-    <p style="font-size:14px">Propuesta de rebranding · Programa de Asesoramiento Empresarial COPARMEX Tec CCM</p>
-  </div>
-  <div class="so"><a href="https://www.facebook.com/POSTRES.MEA.CULPA/">Facebook</a><a href="https://www.tiktok.com/@meaculpa123">TikTok</a></div>
-</div></footer>
-
-<script>
-{
-// ===== CONFIGURACIÓN =====
-// Número de WhatsApp del negocio (52 + 10 dígitos). Confirmar con Elizabeth cuál recibe pedidos.
-const WA = '525512249152';
-// Enlace CSV de la pestaña Catálogo publicada (Archivo > Compartir > Publicar en la web > CSV)
-// Hoja: https://docs.google.com/spreadsheets/d/1IuBpiQcNuq-O1aL1xW40YRjfTYprERWMSJKzzEpHuuA
-const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSug1V4f3m8Qx5BVPDq9WjN5U0pVJkMPYp2RVaT4qwXzeR6xYLxjQbxoI0bMNoHn5os1zAhlFA52324/pub?gid=645372477&single=true&output=csv';
-
-let items = [
- {nombre:'Cupcakes personalizados',categoria:'Cupcakes',descripcion:'Con el tema, colores o logo de tu empresa. Ideales para eventos corporativos.',precio:'200 c/u',foto:'fotos/cupcakes-personalizados.jpg'},
- {nombre:'Cupcakes de fruta',categoria:'Cupcakes',descripcion:'Betún de vainilla con fresa, kiwi y plátano.',foto:'fotos/cupcakes-fruta.jpg'},
- {nombre:'Galletas decoradas',categoria:'Galletas',descripcion:'Decoradas a mano con glaseado: figuras, personajes y temporada.',foto:'fotos/galletas.jpg'},
- {nombre:'Galletas de temporada',categoria:'Galletas',descripcion:'San Valentín, Día de Muertos, Navidad y otras fechas especiales.'},
- {nombre:'Empanadas de hojaldre',categoria:'Pan y empanadas',descripcion:'Horneadas al momento, doradas y rellenas.',foto:'fotos/empanadas.jpg'},
- {nombre:'Pan de temporada',categoria:'Pan y empanadas',descripcion:'Roscas y pan dulce decorado de Reyes Magos.',foto:'fotos/pan-temporada.jpg'},
- {nombre:'Pastel de zanahoria',categoria:'Pasteles',descripcion:'Con nuez, betún de queso crema y zanahorias decoradas.',foto:'fotos/pastel-zanahoria.jpg'},
- {nombre:'Pastel de fiesta',categoria:'Pasteles',descripcion:'Decorado al tema y colores de tu celebración.',foto:'fotos/pastel-fiesta.jpg'},
- {nombre:'Pastel de durazno',categoria:'Pasteles',descripcion:'Con crema batida y duraznos en almíbar.',foto:'fotos/pastel-durazno.jpg'},
- {nombre:'Pastel de fresas',categoria:'Pasteles',descripcion:'Cubierto de fresas frescas y crema.',foto:'fotos/tarta-fresa.jpg'},
- {nombre:'Gelatinas',categoria:'Gelatinas',descripcion:'Uno de nuestros productos más vendidos.'}
-];
-
-const tones=['#C3B4D6','#E5A6AB','#F3CE79'];
-const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const waLink = msg => 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-const price = n => {const t=String(n||'').trim(),m=t.match(/[\d.,]+/),v=m?Number(m[0].replace(/,/g,'')):0,u=m?t.slice(t.indexOf(m[0])+m[0].length).trim():'';return v?`<div class="pr">$${v.toLocaleString('es-MX')} MXN${u?' <small>'+esc(u)+'</small>':''}</div>`:'<div class="pr ask">Pregunta el precio</div>'};
-const img = u => {const m=String(u||'').match(/(?:\/d\/|id=)([\w-]{20,})/);return m&&/drive\.google/.test(u)?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800':u};
-const icon = document.querySelector('nav .wa svg').outerHTML;
-// Mensaje de WhatsApp según el producto y su categoría
-const M={'cupcakes':'¿Cuántas piezas mínimo y qué temas o logos pueden poner?','galletas':'¿Qué diseños tienen y con cuánto tiempo debo pedirlas?','pan y empanadas':'¿Qué sabores tienen hoy?','pasteles':'¿Para cuántas personas es y con cuánta anticipación lo pido?','gelatinas':'¿Qué sabores y tamaños manejan?'};
-const msg=i=>`Hola, me interesa: ${i.nombre}. ${M[String(i.categoria||'').toLowerCase()]||'¿Está disponible?'}`;
-let cat='Todo';
-
-const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-const reveal = () => document.querySelectorAll('#ocasiones .top,.ocard,.past .hd,.score,.rv-card,.invita .wrap,.name .w,.name p,.steps h2,.steps .sub,.steps li,.ch,.p,.box,footer .wrap>*').forEach((el,i)=>{if(!el.classList.contains('rv')||!el.dataset.o){el.classList.add('rv');el.dataset.o=1;el.style.transitionDelay=(el.matches('.p,.steps li')?(i%4)*90:0)+'ms';io.observe(el)}});
-
-const draw = () => {
-  const cats=['Todo',...new Set(items.map(i=>i.categoria).filter(Boolean))];
-  document.getElementById('chips').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-  document.getElementById('grid').innerHTML=items.filter(i=>cat==='Todo'||i.categoria===cat).map((i,n)=>`
-   <article class="p">
-     <div class="ph2" style="background:${tones[n%3]}">${i.foto?`<img src="${esc(img(i.foto))}" alt="${esc(i.nombre)}" loading="lazy">`:`<img class="em" src="slice.png" alt=""><small>Foto próximamente</small>`}</div>
-     <div class="pb">
-       <span class="cat">${esc(i.categoria)}</span>
-       <h3>${esc(i.nombre)}</h3><p>${esc(i.descripcion)}</p>
-       ${price(i.precio)}
-       <a class="btn" href="${waLink(msg(i))}">${icon}Lo quiero</a>
-     </div>
-   </article>`).join('');
-};
-
-document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw();const g=document.getElementById('grid');g.classList.remove('swap');void g.offsetWidth;g.classList.add('swap')}});
-document.querySelectorAll('a.wa').forEach(a=>a.href=waLink(a.dataset.msg));
-document.getElementById('tel').textContent=WA.slice(2).replace(/(\d{2})(\d{4})(\d{4})/,'$1 $2 $3');
-const nav=document.querySelector('nav');addEventListener('scroll',()=>nav.classList.toggle('sh',scrollY>10),{passive:true});
-
-const parseCSV = t => {const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}const h=r.shift().map(x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase());return r.map(x=>Object.fromEntries(h.map((k,j)=>[k,(x[j]||'').trim()])))};
-
-
-// Opiniones de clientes (reales, copiadas de Google Maps y Facebook).
-// Para agregar más: súmalas aquí o en la pestaña "Opiniones" de la hoja (columnas Nombre, Opinión, Estrellas, Fuente, Fecha, Enlace) y pega su enlace CSV en OPINIONES_CSV.
-let OPINIONES=[
- {nombre:'Deborah C.',opinion:'Súper ricos las empanadas y los panques.',estrellas:'5',fuente:'Google',fecha:'Julio 2026',enlace:'https://www.google.com/maps/place/?q=place_id:ChIJe3E4P9ABzoURngJltL7sX2M'},
- {nombre:'Sandii V.',opinion:'Galletas super frescas y bien decoradas, la recomiendo mucho.',estrellas:'',fuente:'Facebook',fecha:'22 de mayo de 2026',enlace:'https://www.facebook.com/POSTRES.MEA.CULPA/reviews'}
-];
-const OPINIONES_CSV='';
-// ===== Reseñas de Google en tiempo real =====
-// Con una llave de Google Maps (Places API) la página trae calificación y reseñas al abrirse.
-// La llave se crea en la cuenta de Google Cloud de Mea Culpa y se restringe a la dirección de esta página.
-const GOOGLE_MAPS_KEY='';
-const PLACE_ID='ChIJe3E4P9ABzoURngJltL7sX2M';
-const drawRevs=()=>{const L=document.getElementById('rlist');if(!L)return;
-  L.innerHTML=OPINIONES.filter(o=>o.opinion).map((o,i)=>{const n=Math.round(Number(o.estrellas)||0);return`<article class="rv-card"><q>${esc(o.opinion)}</q>
-   <div>${n?`<span style="color:#d4a53e;letter-spacing:2px">${'★'.repeat(n)}</span>`:'<span style="color:var(--soft);font-size:14px">Recomienda Mea Culpa</span>'}</div>
-   <div class="who"><span class="av" style="background:${['#C3B4D6','#E5A6AB','#F3CE79'][i%3]}">${esc((o.nombre||'?')[0])}</span><span><b>${esc(o.nombre)}</b>${esc(o.fecha||'')}</span></div>
-   ${o.enlace?`<a class="src" href="${esc(o.enlace)}">Ver en ${esc(o.fuente||'la fuente')} →</a>`:`<span class="src">${esc(o.fuente||'')}</span>`}</article>`}).join('')};
-drawRevs();
-const liveGoogle=async()=>{
-  if(!GOOGLE_MAPS_KEY)return;
-  const KEY='mc-greviews',apply=g=>{if(!g)return;
-    document.getElementById('gscore').textContent=Number(g.rating).toFixed(1);
-    document.getElementById('gcount').textContent=`(${g.count} ${g.count===1?'reseña':'reseñas'})`;
-    if(g.reviews.length){OPINIONES=[...g.reviews,...OPINIONES.filter(o=>o.fuente!=='Google')];drawRevs();reveal()}};
-  // Guarda la última consulta 30 min para no pagar una llamada por cada visita
-  try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&Date.now()-c.t<18e5){apply(c.g);return}}catch(e){}
-  await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_KEY)}&v=weekly&language=es&loading=async&callback=__mcMaps`;window.__mcMaps=ok;sc.onerror=ko;document.head.appendChild(sc)});
-  const {Place}=await google.maps.importLibrary('places');
-  const pl=new Place({id:PLACE_ID,requestedLanguage:'es'});
-  await pl.fetchFields({fields:['rating','userRatingCount','reviews']});
-  const g={rating:pl.rating||0,count:pl.userRatingCount||0,reviews:(pl.reviews||[]).map(r=>{const nm=(r.authorAttribution&&r.authorAttribution.displayName)||'Cliente',pt=nm.split(' ');
-    return{nombre:pt[0]+(pt[1]?' '+pt[1][0]+'.':''),opinion:(r.originalText||r.text||'').toString(),estrellas:String(r.rating||''),fuente:'Google',fecha:r.relativePublishTimeDescription||'',enlace:r.googleMapsURI||'https://www.google.com/maps/place/?q=place_id:'+PLACE_ID}}).filter(r=>r.opinion)};
-  try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),g}))}catch(e){}
-  apply(g);
-};
-liveGoogle().catch(()=>{});
-if(OPINIONES_CSV)fetch(OPINIONES_CSV).then(r=>r.text()).then(t=>{const rows=parseCSV(t).map(x=>({nombre:x.nombre,opinion:x.opinion,estrellas:x.estrellas,fuente:x.fuente,fecha:x.fecha,enlace:x.enlace}));if(rows.length){OPINIONES=rows;drawRevs();reveal()}}).catch(()=>{});
-// Galería de eventos pasados
-{const rail=document.getElementById('rail'),go=d=>{const f=rail.querySelector('figure');rail.scrollBy({left:d*(f.offsetWidth+18),behavior:still?'auto':'smooth'})};
-document.getElementById('pprev').addEventListener('click',()=>go(-1));document.getElementById('pnext').addEventListener('click',()=>go(1));
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}})}
-// Barra de progreso y parallax suave
-const pg=document.getElementById('pg'),abg=document.querySelector('.art .bg'),seal=document.querySelector('.seal');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let tick=false;
-addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?y/h:0})`;if(!still&&y<900){abg.style.transform=`translateY(${y*.12}px)`;seal.style.translate=`0 ${-y*.08}px`}tick=false})},{passive:true});
-// Inclinación 3D de tarjetas con el cursor
-if(!still&&matchMedia('(pointer:fine)').matches){const G=document.getElementById('grid');
-G.addEventListener('pointermove',e=>{const c=e.target.closest('.p');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tl');c.style.transform=`perspective(900px) rotateX(${-y*6}deg) rotateY(${x*8}deg) translateY(-6px)`});
-G.addEventListener('pointerout',e=>{const c=e.target.closest('.p');if(c&&!c.contains(e.relatedTarget)){c.style.transform='';c.classList.remove('tl')}})}
-// Carrusel de fotos en el encabezado
-const S=document.getElementById('slides'),C=document.getElementById('cap');
-const showcase=()=>items.filter(i=>i.foto);
-let si=0,timer;
-const buildSlides=()=>{const l=showcase();S.innerHTML=l.map((i,k)=>`<img src="${esc(img(i.foto))}" alt="${esc(i.nombre)}"${k?' loading="lazy"':''}>`).join('');si=0;show(0)};
-const show=k=>{const im=S.querySelectorAll('img');if(!im.length)return;im.forEach((x,j)=>x.classList.toggle('on',j===k));C.classList.add('fade');setTimeout(()=>{C.textContent=showcase()[k]?.nombre||'';C.classList.remove('fade')},350)};
-const start=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>{const n=S.querySelectorAll('img').length;if(n){si=(si+1)%n;show(si)}},3800)};
-document.querySelector('.art').addEventListener('mouseenter',()=>clearInterval(timer));
-document.querySelector('.art').addEventListener('mouseleave',start);
-buildSlides();start();
-draw();reveal();
-if (SHEET_CSV) fetch(SHEET_CSV).then(r=>r.text()).then(t=>{items=parseCSV(t).filter(i=>i.nombre&&!/^no/i.test(i.disponible||'si'));buildSlides();start();draw();reveal()}).catch(()=>{});
-}
-</script>
+<section class="extras wrap">
+<article id="talleres">
+<img class="extra-photo" src="assets/postre-0.webp" alt="Decoración de cupcakes de fruta con betún de vainilla" loading="lazy">
+<div><h2>Talleres y clases</h2><p>Aprende a hornear pan, a decorar galletas o a dar forma a un cupcake con la manga pastelera. Tenemos clases privadas y en grupo.</p>
+<a class="btn outline" data-wa="Hola, me interesan sus talleres de repostería. ¿Qué cursos, fechas y precios tienen disponibles?"><svg aria-hidden="true" class="ico"><use href="#i-wa"/></svg>Consultar fechas</a></div>
+</article>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<a class="brand" href="#inicio"><img src="slice-light.png" alt="" width="55" height="52"><span>Mea Culpa<small>Repostería</small></span></a>
+<p>Tlalpan Centro, CDMX<br><a id="phone" data-wa="Hola, quisiera hacer una consulta sobre sus productos."></a></p>
+<div class="social"><a href="https://www.facebook.com/POSTRES.MEA.CULPA/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@meaculpa123" target="_blank" rel="noopener">TikTok</a><button id="theme" class="round" aria-label="Activar modo oscuro"><svg aria-hidden="true" class="ico"><use href="#i-moon"/></svg></button></div>
+<div class="credit">Mea Culpa Repostería · Programa de Asesoramiento Empresarial COPARMEX Tec CCM</div>
+</div>
+</footer>
+<dialog id="modal" aria-labelledby="modalTitle"><button class="round close" aria-label="Cerrar" autofocus><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button><div id="inside"></div></dialog>
+<div id="toast" role="status"></div>
 </body>
 </html>
